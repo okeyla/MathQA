@@ -217,7 +217,7 @@ table.paths td:nth-child(2){text-align:left}
 .seg-ok{stroke:var(--ok);stroke-width:4;stroke-linecap:round}
 .seg-ok2{stroke:var(--miss);stroke-width:4;stroke-linecap:round}
 .seg-bad{stroke:var(--bad);stroke-width:4;stroke-linecap:round}
-.fig-thin{stroke:var(--muted);stroke-width:1.2}
+.fig-thin{stroke:var(--muted);stroke-width:1.2;fill:none}
 .fig-arc-s{stroke:var(--accent);stroke-width:1.5;fill:none}
 .fig-arc-s2{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:3 2}
 .fig-xs{fill:var(--text);font-size:12px;font-weight:700}
@@ -264,3 +264,46 @@ table.paths td:nth-child(2){text-align:left}
 .q-nav{--tint:color-mix(in srgb,var(--accent) var(--mix,10%),var(--bg));--edge-c:color-mix(in srgb,var(--accent) var(--edge,40%),var(--bg))}
 .q-nav .nav-pos{background:var(--tint);border-left:4px solid var(--edge-c);padding:2px 10px;border-radius:999px;color:var(--text)}
 .q-nav .nav-pos b{color:var(--accent)}
+
+/* ===== 路徑列（取代日期分頁） ===== */
+.crumbs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.crumbs .cr-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:980px;margin:0 auto;font-size:.95em}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:var(--fw-strong)}
+.crumbs a:hover{text-decoration:underline}
+.crumbs i{font-style:normal;color:var(--muted)}
+.crumbs b{color:var(--text)}
+
+/* ===== 題目總表 ===== */
+.home[hidden],.day-back[hidden]{display:none}
+.home-head h2{margin:4px 0}
+.home-head p{margin:4px 0 10px}
+.home-search{width:100%;max-width:420px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:.95em;margin-bottom:12px}
+.home-search:focus{outline:2px solid var(--accent);outline-offset:1px}
+table.day-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+.day-table th{background:var(--surface-2);text-align:left;padding:10px 14px;border:none;border-bottom:1px solid var(--line);font-size:.9em;color:var(--muted)}
+.day-table td{text-align:left;padding:12px 14px;border:none;border-bottom:1px solid var(--line);vertical-align:middle}
+.day-table tbody tr:last-child td{border-bottom:none}
+.day-table tbody tr{cursor:pointer;transition:background .15s}
+.day-table tbody tr:hover,.day-table tbody tr:focus-visible{background:var(--accent-soft);outline:none}
+.day-table .d-date{white-space:nowrap}
+.day-table .d-date a{color:var(--accent);text-decoration:none;font-weight:var(--fw-strong);font-size:1.05em}
+.day-table .d-topic{font-weight:var(--fw-strong)}
+.day-table .d-n{text-align:center;color:var(--muted);white-space:nowrap}
+.day-table th:nth-child(3){text-align:center}
+.g-chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 10px;border-radius:999px;font-size:.8em;color:var(--text);
+  background:color-mix(in srgb,var(--accent) var(--mix),var(--bg));border-left:3px solid color-mix(in srgb,var(--accent) var(--edge),var(--bg))}
+@media (max-width:600px){
+  .day-table thead{display:none}
+  .day-table tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .day-table td{padding:0;border:none}
+  .day-table .d-groups{grid-column:1/-1}
+  .day-table .d-n::after{content:" 題"}
+}
+.day-back{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:var(--fw-strong);margin-bottom:8px}
+.day-back:hover{border-color:var(--accent)}
+
+/* ===== 12/02 圖示 ===== */
+.ep-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:start}
+@media (max-width:640px){.ep-grid{grid-template-columns:1fr}}
+.ep-grid .fig{max-width:320px}
+.fig-hole{fill:none;stroke:var(--ok);stroke-width:2;stroke-dasharray:3 2}

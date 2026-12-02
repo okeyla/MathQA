@@ -3,27 +3,27 @@
   function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
-  /* ===== 日期分頁＋題目列表 ===== */
-  // 每個日期：先顯示「題目列表」，點一題才進入該題；題目頁上方有「回列表／上一題／下一題」。
-  // 網址：#MMDD 是列表，#MMDD-n 是第 n 題（手機返回鍵可回列表）。
+  /* ===== 日期總表＋題目列表 ===== */
+  // 三層：題目總表（所有日期，表格）→ 某天的題目列表（主題色塊）→ 單一題目。
+  // 網址：#all（或沒有 #）是總表，#MMDD 是當天列表，#MMDD-n 是第 n 題。
   var days=[].slice.call(document.querySelectorAll('.day'));
-  var dateTabs=document.getElementById('dateTabs');
+  var main=document.getElementById('main');
+  var crumbs=document.getElementById('dateTabs');
+  crumbs.className='crumbs';
+  var tones=[[6,35],[20,60],[36,85],[52,100]]; // 主題色塊：[底色濃度%, 邊條濃度%]
+  var splitTitle=function(day){
+    var t=day.dataset.title||day.dataset.date,m=/^(\S+)\s+(.*)$/.exec(t);
+    return {d:m?m[1]:day.dataset.date,topic:m?m[2]:t,full:t};
+  };
+
   days.forEach(function(day){
     var date=day.dataset.date;
-    var b=document.createElement('button');
-    b.className='date-tab';b.setAttribute('role','tab');
-    b.textContent=day.dataset.title||date;
-    b.dataset.date=date;
-    b.onclick=function(){go('#'+date)};
-    dateTabs.appendChild(b);
-
     var qs=[].slice.call(day.querySelectorAll('.q'));
     var holder=day.querySelector('.q-tabs');
 
-    // 題目列表：相鄰、同主題（data-group）的題目放在同一個色塊，色塊用主題色的深淺區隔
+    // 當天的題目列表：相鄰、同主題（data-group）的題目放在同一個色塊
     var list=document.createElement('div');
     list.className='q-groups';
-    var tones=[[6,35],[20,60],[36,85],[52,100]]; // [底色濃度%, 邊條濃度%]
     var gs=[],ol=null;
     qs.forEach(function(q,i){
       var g=q.dataset.group||'';
@@ -76,10 +76,53 @@
     };
     day.querySelectorAll('details.step').forEach(function(d){d.addEventListener('toggle',setLabel)});
     nav.querySelector('.nav-back').onclick=function(){go('#'+date)};
-    day._setLabel=setLabel;day._list=list;day._nav=nav;day._qs=qs;
 
+    // 當天列表上方的「回總表」
+    var back=document.createElement('button');
+    back.type='button';back.className='day-back';back.textContent='← 全部日期';
+    back.onclick=function(){go('#all')};
+    day.insertBefore(back,day.firstChild);
+
+    day._setLabel=setLabel;day._list=list;day._nav=nav;day._qs=qs;day._groups=gs;day._back=back;
     holder.replaceWith(list);
     list.parentNode.insertBefore(nav,list.nextSibling);
+  });
+
+  // 題目總表（最新的日期在最上面）
+  var home=document.createElement('section');
+  home.className='home';
+  var total=0,rows=days.slice().reverse().map(function(day){
+    var st=splitTitle(day),n=day._qs.length;total+=n;
+    var chips=day._groups.filter(function(G){return G.name}).map(function(G){
+      return '<span class="g-chip" style="--mix:'+G.tone[0]+'%;--edge:'+G.tone[1]+'%">'+G.name+'</span>'}).join('');
+    return '<tr data-date="'+day.dataset.date+'" tabindex="0"><td class="d-date"><a href="#'+day.dataset.date+'">'+st.d+'</a></td>'+
+      '<td class="d-topic">'+st.topic+'</td><td class="d-n">'+n+'</td><td class="d-groups">'+chips+'</td></tr>';
+  });
+  home.innerHTML='<div class="home-head"><h2>題目總表</h2>'+
+    '<p class="muted">共 '+days.length+' 天、'+total+' 題，最新的在最上面。點一列進入當天的題目。</p>'+
+    '<input type="search" class="home-search" placeholder="搜尋主題，例如：機率、三角、柯西" aria-label="搜尋主題"></div>'+
+    '<div class="tbl-wrap"><table class="day-table"><thead><tr><th>日期</th><th>主題</th><th>題數</th><th>分類</th></tr></thead>'+
+    '<tbody>'+rows.join('')+'</tbody></table></div><p class="muted small home-empty" hidden>找不到符合的主題。</p>';
+  main.insertBefore(home,main.firstChild);
+  home.querySelectorAll('tbody tr').forEach(function(tr){
+    var open=function(e){if(e)e.preventDefault();go('#'+tr.dataset.date)};
+    tr.addEventListener('click',open);
+    tr.addEventListener('keydown',function(e){if(e.key==='Enter')open(e)});
+  });
+  var search=home.querySelector('.home-search');
+  search.addEventListener('input',function(){
+    var k=search.value.trim().toLowerCase(),shown=0;
+    home.querySelectorAll('tbody tr').forEach(function(tr){
+      var day=days.filter(function(d){return d.dataset.date===tr.dataset.date})[0];
+      var hay=(tr.textContent+' '+day._qs.map(function(q){return q.dataset.q}).join(' ')).toLowerCase();
+      tr.hidden=k&&hay.indexOf(k)<0;if(!tr.hidden)shown++;
+    });
+    home.querySelector('.home-empty').hidden=shown>0;
+  });
+
+  // 上方黏頂的路徑列（麵包屑）
+  crumbs.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.getAttribute('href'));
   });
 
   function go(hash){
@@ -88,23 +131,29 @@
   }
   function route(){
     var m=/^#(\w+?)(?:-(\d+))?$/.exec(location.hash);
-    var day=days[days.length-1]; // 預設：最新日期
-    if(m){var f=days.filter(function(d){return d.dataset.date===m[1]})[0];if(f)day=f;}
-    var date=day.dataset.date;
+    var day=m?days.filter(function(d){return d.dataset.date===m[1]})[0]:null;
+    var homeLink='<a href="#all">🏠 題目總表</a>';
+    if(!day){ // 總表
+      home.hidden=false;days.forEach(function(d){d.hidden=true});
+      crumbs.innerHTML='<span class="cr-in"><b>🏠 題目總表</b></span>';
+      return;
+    }
+    home.hidden=true;
+    var date=day.dataset.date,st=splitTitle(day);
     days.forEach(function(d){d.hidden=d!==day});
-    [].forEach.call(dateTabs.children,function(b){b.setAttribute('aria-selected',b.dataset.date===date)});
     var qs=day._qs,n=qs.length;
-    var i=m&&m[2]?Math.max(0,Math.min(+m[2]-1,n-1)):-1;
+    var i=m[2]?Math.max(0,Math.min(+m[2]-1,n-1)):-1;
     var head=day.querySelector('.day-head');
-    if(i<0){ // 列表模式
+    if(i<0){ // 當天列表
       qs.forEach(function(q){q.hidden=true});
-      day._list.hidden=false;day._nav.hidden=true;if(head)head.hidden=false;
+      day._list.hidden=false;day._nav.hidden=true;day._back.hidden=false;if(head)head.hidden=false;
+      crumbs.innerHTML='<span class="cr-in">'+homeLink+'<i>›</i><b>'+st.full+'</b></span>';
       return;
     }
     qs.forEach(function(q,k){q.hidden=k!==i});
-    day._list.hidden=true;day._nav.hidden=false;if(head)head.hidden=true;
-    var nav=day._nav;
-    var G=qs[i]._g;
+    day._list.hidden=true;day._nav.hidden=false;day._back.hidden=true;if(head)head.hidden=true;
+    crumbs.innerHTML='<span class="cr-in">'+homeLink+'<i>›</i><a href="#'+date+'">'+st.full+'</a><i>›</i><b>第 '+(i+1)+' 題</b></span>';
+    var nav=day._nav,G=qs[i]._g;
     nav.style.setProperty('--mix',G.tone[0]+'%');nav.style.setProperty('--edge',G.tone[1]+'%');
     nav.querySelector('.nav-pos').innerHTML=(G.name?'<b>'+G.name+'</b>｜':'')+'第 '+(i+1)+' / '+n+' 題';
     var pv=nav.querySelector('.nav-prev'),nx=nav.querySelector('.nav-next');
@@ -373,6 +422,56 @@
       '<div class="row"><span class="k">幾何平均（綠線）</span><b>√('+a+' × '+b+') = '+r3(gm)+'</b></div>'+
       '<div class="verdict-box">'+(Math.abs(a-b)<1e-9?'a = b，綠線剛好就是半徑：算術平均 = 幾何平均（等號成立）':'a ≠ b，綠線比半徑短：算術平均 > 幾何平均')+'</div>';
   });
+
+
+  /* ===== 12/02 互動：P 沿赤道繞一圈 ===== */
+  (function(){
+    var sl=document.getElementById('epT');if(!sl)return;
+    var D=Math.PI/180,f2=function(v){v=Math.round(v*100)/100;if(v===0)v=0;return (v<0?'−':'')+Math.abs(v)};
+    var Ln=function(x1,y1,x2,y2,c){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" class="'+c+'"/>'};
+    var Tx=function(x,y,s,c,an){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+c+'"'+(an?' text-anchor="'+an+'"':'')+'>'+s+'</text>'};
+    var Ci=function(x,y,r,c){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" class="'+c+'"/>'};
+    var draw=function(){
+      var t=+sl.value;document.getElementById('epTv').textContent=t+'°';
+      var x=2*Math.cos(t*D),y=2*Math.sin(t*D),dot=Math.sqrt(3)*x+y,ap2=8-dot;
+      // 俯視圖
+      var cx=130,cy=130,S=50,mx=function(v){return cx+S*v},my=function(v){return cy-S*v};
+      var s='';
+      s+=Ln(10,cy,250,cy,'fig-dash')+Ln(cx,10,cx,250,'fig-dash');
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="100" class="fig-line"/>';
+      s+=Ln(mx(-Math.sqrt(3)),my(-1),mx(Math.sqrt(3)),my(1),'fig-thin');
+      s+=Ln(mx(Math.sqrt(3)/2),my(.5),mx(x),my(y),'seg-bad');
+      s+=Ln(cx,cy,mx(x),my(y),'seg-ok');
+      s+=Ci(mx(Math.sqrt(3)/2),my(.5),5,'fig-miss')+Ci(mx(x),my(y),6,'fig-ok')+Ci(cx,cy,3.5,'fig-dot');
+      s+=Ci(mx(-Math.sqrt(3)),my(-1),4,'fig-hole');
+      s+=Tx(mx(Math.sqrt(3)/2)+6,my(.5)+18,'A 的影子','fig-xs miss-t');
+      var lx=mx(x)+(x>=0?8:-8),ly=my(y)+(y>=0?-8:16);
+      s+=Tx(lx,ly,'P','fig-s ok-t',x>=0?'start':'end');
+      s+=Tx(mx(-Math.sqrt(3))-6,my(-1)+16,'最遠','fig-xs muted-t','end');
+      s+=Tx(cx-12,cy+16,'O','fig-s');
+      document.getElementById('epTop').innerHTML=s;
+      // AP² 圖形
+      var X=function(v){return 36+v/360*250},Y=function(v){return 170-(v-4)/8*140};
+      var p='';
+      p+=Ln(36,170,290,170,'fig-line')+Ln(36,30,36,170,'fig-line');
+      [4,8,12].forEach(function(v){p+=Ln(32,Y(v),290,Y(v),'fig-dash')+Tx(28,Y(v)+4,String(v),'fig-xs muted-t','end')});
+      [0,90,180,270,360].forEach(function(v){p+=Tx(X(v),186,v+'°','fig-xs muted-t','middle')});
+      var pts=[];for(var k=0;k<=360;k+=5){pts.push(X(k).toFixed(1)+','+Y(8-4*Math.cos((k-30)*D)).toFixed(1))}
+      p+='<polyline points="'+pts.join(' ')+'" class="mini-f"/>';
+      p+=Ln(X(210),Y(12),X(210),170,'fig-lv')+Tx(X(210),Y(12)-8,'最遠 210°','fig-xs ok-t','middle');
+      p+=Ln(X(30),Y(4),X(30),170,'fig-lv')+Tx(X(30)+4,Y(4)-8,'最近 30°','fig-xs acc-t');
+      p+=Ci(X(t),Y(ap2),6,'fig-ok');
+      p+=Tx(42,26,'AP²','fig-xs');
+      document.getElementById('epPlot').innerHTML=p;
+      var far=Math.abs(t-210)<1e-9,near=t%360===30;
+      document.getElementById('epInfo').innerHTML=
+        '<div class="row"><span class="k">P 的坐標</span><b>('+f2(x)+', '+f2(y)+', 0)</b></div>'+
+        '<div class="row"><span class="k">√3x + y</span><b>'+f2(dot)+'</b></div>'+
+        '<div class="row"><span class="k">AP² = 8 − (√3x + y)</span><b>'+f2(ap2)+'，AP = '+f2(Math.sqrt(ap2))+'</b></div>'+
+        '<div class="verdict-box'+(far?'':' warn')+'">'+(far?'θ = 210°：√3x + y = −4 最小，AP² = 12 最大，這就是 P！':near?'θ = 30°：P 剛好在 A 的影子方向，離 A 最近':'把 θ 拉到 210° 看看：P 走到 A 影子的正對面時最遠')+'</div>';
+    };
+    sl.addEventListener('input',draw);draw();
+  })();
 
   /* ===== KaTeX ===== */
   function renderMath(){

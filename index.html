@@ -19,16 +19,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261202">
 </head>
 <body>
 
 <header class="site-head">
   <h1>MathQA 學測數學解析</h1>
-  <p>每天的題目一個分頁｜先自己想，再看提示，最後對解析</p>
+  <p>依日期整理的學測數學題目｜先自己想，再看提示，最後對解析</p>
 </header>
 
-<nav class="date-tabs" id="dateTabs" role="tablist" aria-label="日期"></nav>
+<nav class="crumbs" id="dateTabs" aria-label="目前位置"></nav>
 
 <main id="main">
 
@@ -949,6 +949,33 @@
       <h3>赤道上離 $A$ 最遠的點，和 $A$ 之間的劣弧長</h3>
       <p>在空間坐標系中，有一球心在 $O(0,0,0)$ 且北極點在 $N(0,0,2)$ 的地球儀。已知球面上點 $A$ 坐標為 $\left(\frac{\sqrt3}{2},\frac12,\sqrt3\right)$，赤道上距離點 $A$ 最遠的點為點 $P$，則在通過點 $A$、點 $P$ 的大圓上這兩點的劣弧長為＿＿＿＿。</p>
       <p class="muted small">（這題和 11/23 第 3 題是同一題。這次換個角度，專心練「怎麼找到 $P$」：方法一用柯西不等式，方法二用三角函數疊合。）</p>
+            <div class="body-fig">
+        <svg class="fig big" viewBox="0 0 300 250" aria-label="地球儀立體示意圖">
+          <circle cx="150" cy="140" r="100" class="fig-line"/>
+          <polyline points="250.0,140.0 249.6,137.0 248.5,134.1 246.6,131.1 244.0,128.3 240.6,125.5 236.6,122.9 231.9,120.4 226.6,118.0 220.7,115.8 214.3,113.8 207.4,112.0 200.0,110.4 192.3,109.0 184.2,107.9 175.9,107.0 167.4,106.3 158.7,105.9 150.0,105.8 141.3,105.9 132.6,106.3 124.1,107.0 115.8,107.9 107.7,109.0 100.0,110.4 92.6,112.0 85.7,113.8 79.3,115.8 73.4,118.0 68.1,120.4 63.4,122.9 59.4,125.5 56.0,128.3 53.4,131.1 51.5,134.1 50.4,137.0 50.0,140.0" class="fig-dash"/>
+          <polyline points="50.0,140.0 50.4,143.0 51.5,145.9 53.4,148.9 56.0,151.7 59.4,154.5 63.4,157.1 68.1,159.6 73.4,162.0 79.3,164.2 85.7,166.2 92.6,168.0 100.0,169.6 107.7,171.0 115.8,172.1 124.1,173.0 132.6,173.7 141.3,174.1 150.0,174.2 158.7,174.1 167.4,173.7 175.9,173.0 184.2,172.1 192.3,171.0 200.0,169.6 207.4,168.0 214.3,166.2 220.7,164.2 226.6,162.0 231.9,159.6 236.6,157.1 240.6,154.5 244.0,151.7 246.6,148.9 248.5,145.9 249.6,143.0 250.0,140.0" class="fig-thin" style="stroke-width:2"/>
+          <line x1="150" y1="140" x2="150" y2="46" class="fig-thin"/>
+          <line x1="150" y1="140" x2="100" y2="58.6" class="fig-thin"/>
+          <line x1="150" y1="140" x2="250" y2="140" class="fig-thin"/>
+          <line x1="100" y1="58.6" x2="100" y2="140" class="fig-dash"/>
+          <polyline points="100.0,58.6 104.6,56.3 109.3,54.2 114.2,52.3 119.1,50.6 124.1,49.2 129.2,48.1 134.4,47.2 139.5,46.5 144.8,46.2 150.0,46.0 155.2,46.2 160.5,46.5 165.6,47.2 170.8,48.1 175.9,49.2 180.9,50.6 185.8,52.3 190.7,54.2 195.4,56.3 200.0,58.6 204.5,61.2 208.8,64.0 212.9,67.0 216.9,70.2 220.7,73.6 224.3,77.1 227.7,80.9 230.9,84.8 233.9,88.8 236.6,93.0 239.1,97.3 241.4,101.8 243.4,106.3 245.1,111.0 246.6,115.7 247.8,120.5 248.8,125.3 249.5,130.2 249.9,135.1 250.0,140.0" class="fig-arc"/>
+          <circle cx="150" cy="140" r="3.5" class="fig-dot"/>
+          <circle cx="150" cy="46" r="4.5" class="fig-dot"/>
+          <circle cx="100" cy="58.6" r="5.5" class="fig-miss"/>
+          <circle cx="250" cy="140" r="5.5" class="fig-ok"/>
+          <circle cx="100" cy="140" r="3.5" class="fig-miss"/>
+          <text x="158" y="36" class="fig-xs">N(0, 0, 2) 北極</text>
+          <text x="92" y="46" class="fig-s miss-t" text-anchor="end">A</text>
+          <text x="258" y="136" class="fig-s ok-t">P</text>
+          <text x="140" y="158" class="fig-s">O</text>
+          <text x="104" y="134" class="fig-xs miss-t">A 的影子</text>
+          <text x="154" y="128" class="fig-xs acc-t">120°</text>
+          <text x="236" y="62" class="fig-xs acc-t">要求的劣弧</text>
+          <text x="196" y="192" class="fig-xs muted-t">赤道（z = 0）</text>
+          <text x="110" y="100" class="fig-xs muted-t">高 √3</text>
+        </svg>
+        <p class="muted small">半徑 2 的球。$A$ 在北半球（高度 $\sqrt3$），$P$ 在赤道上。粗線是經過 $A$、北極 $N$、$P$ 的大圓劣弧，圓心角 $120^\circ$。</p>
+      </div>
       <details class="photo"><summary>看原題照片（含手寫筆記）</summary><img loading="lazy" src="1202/球體上的圓弧長.jpg" alt="原題照片"></details>
     </div>
 
@@ -967,6 +994,15 @@
       <p class="muted small">照片上的手寫筆記 $\overline{AP}^2=8-(\sqrt3x+y)$ 就是這一步，方向完全正確。</p>
     </details>
 
+    <details class="step" open><summary>🧪 動手找：讓 $P$ 沿著赤道走一圈</summary>
+      <p>拉動 $\theta$，讓 $P=(2\cos\theta,\,2\sin\theta,\,0)$ 在赤道上繞一圈，看 $\overline{AP}$ 什麼時候最長。</p>
+      <div class="cubic-ctl"><label>$\theta$ <input type="range" id="epT" min="0" max="360" step="5" value="120"><b id="epTv"></b></label></div>
+      <div class="ep-grid">
+        <div class="body-fig"><svg class="fig" id="epTop" viewBox="0 0 260 260" aria-label="從北極往下看"></svg><p class="muted small">從北極往下看（俯視圖）</p></div>
+        <div class="body-fig"><svg class="fig" id="epPlot" viewBox="0 0 300 200" aria-label="AP 平方隨角度變化"></svg><p class="muted small">$\overline{AP}^2=8-4\cos(\theta-30^\circ)$ 的圖形</p></div>
+      </div>
+      <div class="cb-info" id="epInfo"></div>
+    </details>
     <details class="step"><summary>📘 方法一：柯西不等式</summary>
       <h4>Step 1　套柯西</h4>
       <p>柯西不等式：$(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)$。取 $(a_1,a_2)=(\sqrt3,1)$、$(b_1,b_2)=(x,y)$：</p>
@@ -1002,6 +1038,29 @@
       <p>$\triangle OAP$ 中，$\overline{OA}=\overline{OP}=2$、$\overline{AP}=2\sqrt3$。用餘弦定理求圓心角 $\theta=\angle AOP$：</p>
       <p class="eq">$\cos\theta=\dfrac{2^2+2^2-(2\sqrt3)^2}{2\cdot2\cdot2}=\dfrac{8-12}{8}=-\dfrac12\ \Rightarrow\ \theta=120^\circ=\dfrac{2\pi}{3}$</p>
       <p class="muted small">也可以用內積：$\vec{OA}\cdot\vec{OP}=-\frac32-\frac12+0=-2$，$\cos\theta=\frac{-2}{2\cdot2}=-\frac12$。</p>
+      <div class="body-fig">
+        <svg class="fig" viewBox="0 0 300 200" style="max-width:340px" aria-label="三角形 OAP 與劣弧">
+          <path d="M63.4,120 A100,100 0 0 1 236.6,120" class="fig-arc"/>
+          <line x1="63.4" y1="120" x2="236.6" y2="120" class="fig-dash"/>
+          <line x1="150" y1="170" x2="63.4" y2="120" class="fig-line"/>
+          <line x1="150" y1="170" x2="236.6" y2="120" class="fig-line"/>
+          <path d="M132.7,160 A20,20 0 0 1 167.3,160" class="fig-arc-s"/>
+          <circle cx="150" cy="170" r="3.5" class="fig-dot"/>
+          <circle cx="63.4" cy="120" r="5" class="fig-miss"/>
+          <circle cx="236.6" cy="120" r="5" class="fig-ok"/>
+          <circle cx="150" cy="70" r="4" class="fig-dot"/>
+          <text x="146" y="190" class="fig-s">O</text>
+          <text x="48" y="118" class="fig-s miss-t" text-anchor="end">A</text>
+          <text x="244" y="118" class="fig-s ok-t">P</text>
+          <text x="150" y="62" class="fig-xs" text-anchor="middle">N（劣弧經過北極）</text>
+          <text x="98" y="156" class="fig-xs">2</text>
+          <text x="196" y="156" class="fig-xs">2</text>
+          <text x="150" y="114" class="fig-xs" text-anchor="middle">弦 AP = 2√3</text>
+          <text x="150" y="150" class="fig-xs acc-t" text-anchor="middle">120°</text>
+          <text x="250" y="72" class="fig-xs acc-t">劣弧 = rθ</text>
+        </svg>
+        <p class="muted small">剖面圖：三角形 $OAP$ 兩邊是半徑 2，底邊是弦 $2\sqrt3$；粗線是要求的劣弧。</p>
+      </div>
       <p class="eq">$\text{劣弧長}=r\theta=2\times\dfrac{2\pi}{3}=\dfrac{4\pi}{3}$</p>
       <div class="answer">答案：$\dfrac{4\pi}{3}$</div>
     </details>
@@ -1108,6 +1167,6 @@
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261202"></script>
 </body>
 </html>
