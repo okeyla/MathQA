@@ -931,6 +931,161 @@
 
 </section>
 
+<section class="day" data-date="1202" data-title="12/02 球面・柯西不等式">
+  <div class="day-head">
+    <h2>12/02 主題：球面上的劣弧長（兩種解法）</h2>
+    <p class="muted">一題 113 學測 B 的球面題，用柯西不等式和三角函數疊合兩種方法找最遠點，再附一篇柯西不等式小教室。</p>
+    <div class="chips">
+      <span class="chip">113 學測 B</span><span class="chip">柯西不等式</span><span class="chip">三角函數疊合</span><span class="chip">球面距離</span>
+    </div>
+  </div>
+
+  <div class="q-tabs" role="tablist" aria-label="題目"></div>
+
+  <!-- ---------------- 題目 ---------------- -->
+  <article class="q" data-q="地球儀劣弧（兩種解法）" data-group="球面距離">
+    <div class="card">
+      <div class="q-meta"><span class="tag">填充題</span><span class="tag">113 學測 B</span><span class="tag">柯西不等式・疊合</span></div>
+      <h3>赤道上離 $A$ 最遠的點，和 $A$ 之間的劣弧長</h3>
+      <p>在空間坐標系中，有一球心在 $O(0,0,0)$ 且北極點在 $N(0,0,2)$ 的地球儀。已知球面上點 $A$ 坐標為 $\left(\frac{\sqrt3}{2},\frac12,\sqrt3\right)$，赤道上距離點 $A$ 最遠的點為點 $P$，則在通過點 $A$、點 $P$ 的大圓上這兩點的劣弧長為＿＿＿＿。</p>
+      <p class="muted small">（這題和 11/23 第 3 題是同一題。這次換個角度，專心練「怎麼找到 $P$」：方法一用柯西不等式，方法二用三角函數疊合。）</p>
+      <details class="photo"><summary>看原題照片（含手寫筆記）</summary><img loading="lazy" src="1202/球體上的圓弧長.jpg" alt="原題照片"></details>
+    </div>
+
+    <details class="step hint"><summary>💡 提示（先想想看）</summary>
+      <p>設 $P=(x,y,0)$。① $P$ 在赤道上，$x、y$ 要滿足什麼？② 把 $\overline{AP}^2$ 展開，會剩下一個 $x、y$ 的一次式。要讓 $\overline{AP}$ 最大，這個一次式要最大還是最小？</p>
+    </details>
+
+    <details class="step"><summary>📘 共同第一步：把 $\overline{AP}^2$ 化簡</summary>
+      <p>球的半徑 $r=\overline{ON}=2$。赤道是 $z=0$ 的大圓，所以 $P=(x,y,0)$ 且</p>
+      <p class="eq">$x^2+y^2=4$</p>
+      <p>算 $\overline{AP}^2$：</p>
+      <p class="eq">$\overline{AP}^2=\left(x-\tfrac{\sqrt3}{2}\right)^2+\left(y-\tfrac12\right)^2+(0-\sqrt3)^2$</p>
+      <p class="eq">$=\underbrace{x^2+y^2}_{=4}-\sqrt3x-y+\tfrac34+\tfrac14+3=8-(\sqrt3x+y)$</p>
+      <p>所以：<strong>要 $\overline{AP}$ 最大，就要 $\sqrt3x+y$ 最小</strong>。題目變成：</p>
+      <div class="tip" style="margin:8px 0">在 $x^2+y^2=4$ 的條件下，求 $\sqrt3x+y$ 的<b>最小值</b>，以及取到最小值的 $(x,y)$。</div>
+      <p class="muted small">照片上的手寫筆記 $\overline{AP}^2=8-(\sqrt3x+y)$ 就是這一步，方向完全正確。</p>
+    </details>
+
+    <details class="step"><summary>📘 方法一：柯西不等式</summary>
+      <h4>Step 1　套柯西</h4>
+      <p>柯西不等式：$(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)$。取 $(a_1,a_2)=(\sqrt3,1)$、$(b_1,b_2)=(x,y)$：</p>
+      <p class="eq">$(\sqrt3x+y)^2\le\big((\sqrt3)^2+1^2\big)(x^2+y^2)=4\times4=16$</p>
+      <p class="eq">$\Rightarrow\ -4\le\sqrt3x+y\le4$</p>
+      <p>最小值是 $-4$。</p>
+
+      <h4>Step 2　等號什麼時候成立？（找出 $P$）</h4>
+      <p>柯西的等號成立 ⇔ 兩組數<strong>成比例</strong>：$\dfrac{x}{\sqrt3}=\dfrac{y}{1}=t$，也就是 $x=\sqrt3t$、$y=t$。</p>
+      <p>代入 $x^2+y^2=4$：$3t^2+t^2=4$，得 $t=\pm1$。</p>
+      <ul>
+        <li>$t=1$：$(x,y)=(\sqrt3,1)$，$\sqrt3x+y=4$（最大，這是離 $A$ <b>最近</b>的點）</li>
+        <li>$t=-1$：$(x,y)=(-\sqrt3,-1)$，$\sqrt3x+y=-4$（最小）✔</li>
+      </ul>
+      <p class="eq">$P=(-\sqrt3,\,-1,\,0),\qquad \overline{AP}^2=8-(-4)=12,\quad \overline{AP}=2\sqrt3$</p>
+      <p class="muted small">注意：柯西只告訴你「最小是 $-4$」，<b>一定要用等號條件把點找出來</b>，並確認是 $t=-1$ 那一個。</p>
+    </details>
+
+    <details class="step"><summary>📘 方法二：三角函數疊合（參數式）</summary>
+      <h4>Step 1　用角度表示赤道上的點</h4>
+      <p>$x^2+y^2=4$ 是半徑 2 的圓，可以寫成 $x=2\cos\theta$、$y=2\sin\theta$。</p>
+      <p class="eq">$\sqrt3x+y=2\sqrt3\cos\theta+2\sin\theta$</p>
+      <h4>Step 2　疊合成一個 cos</h4>
+      <p>提出 $4$：$4\left(\dfrac{\sqrt3}{2}\cos\theta+\dfrac12\sin\theta\right)=4\left(\cos30^\circ\cos\theta+\sin30^\circ\sin\theta\right)$，用差角公式：</p>
+      <p class="eq">$\sqrt3x+y=4\cos(\theta-30^\circ)$</p>
+      <h4>Step 3　cos 最小是 $-1$</h4>
+      <p>$\cos(\theta-30^\circ)=-1$ 時最小，此時 $\theta-30^\circ=180^\circ$，$\theta=210^\circ$：</p>
+      <p class="eq">$P=(2\cos210^\circ,\,2\sin210^\circ,\,0)=(-\sqrt3,\,-1,\,0)$，最小值 $-4$</p>
+      <p>和方法一的答案一樣。</p>
+    </details>
+
+    <details class="step"><summary>📘 最後一步：由弦長求劣弧長</summary>
+      <p>$\triangle OAP$ 中，$\overline{OA}=\overline{OP}=2$、$\overline{AP}=2\sqrt3$。用餘弦定理求圓心角 $\theta=\angle AOP$：</p>
+      <p class="eq">$\cos\theta=\dfrac{2^2+2^2-(2\sqrt3)^2}{2\cdot2\cdot2}=\dfrac{8-12}{8}=-\dfrac12\ \Rightarrow\ \theta=120^\circ=\dfrac{2\pi}{3}$</p>
+      <p class="muted small">也可以用內積：$\vec{OA}\cdot\vec{OP}=-\frac32-\frac12+0=-2$，$\cos\theta=\frac{-2}{2\cdot2}=-\frac12$。</p>
+      <p class="eq">$\text{劣弧長}=r\theta=2\times\dfrac{2\pi}{3}=\dfrac{4\pi}{3}$</p>
+      <div class="answer">答案：$\dfrac{4\pi}{3}$</div>
+    </details>
+
+    <details class="step"><summary>🔭 為什麼兩種方法都對？從上往下看就懂了</summary>
+      <div class="body-fig">
+        <svg class="fig" viewBox="0 0 300 290" aria-label="從北極往下看赤道平面">
+          <line x1="20" y1="150" x2="280" y2="150" class="fig-dash"/>
+          <line x1="150" y1="20" x2="150" y2="280" class="fig-dash"/>
+          <circle cx="150" cy="150" r="100" class="fig-line"/>
+          <line x1="63.4" y1="200" x2="236.6" y2="100" class="fig-thin"/>
+          <line x1="150" y1="150" x2="236.6" y2="100" class="seg-acc"/>
+          <line x1="150" y1="150" x2="63.4" y2="200" class="seg-ok"/>
+          <circle cx="193.3" cy="125" r="5" class="fig-miss"/>
+          <circle cx="236.6" cy="100" r="5" class="fig-dot"/>
+          <circle cx="63.4" cy="200" r="6" class="fig-ok"/>
+          <circle cx="150" cy="150" r="3.5" class="fig-dot"/>
+          <text x="196" y="146" class="fig-xs miss-t">A 的影子</text>
+          <text x="196" y="84" class="fig-xs acc-t">(√3, 1)：最近</text>
+          <text x="12" y="222" class="fig-xs ok-t">P(−√3, −1)：最遠</text>
+          <text x="138" y="168" class="fig-s">O</text>
+          <text x="270" y="166" class="fig-xs muted-t">x</text>
+          <text x="156" y="30" class="fig-xs muted-t">y</text>
+        </svg>
+        <p class="muted small">從北極往下看：赤道是半徑 2 的圓，$A$ 投影在 $(\frac{\sqrt3}{2},\frac12)$，方向是 $30^\circ$。</p>
+      </div>
+      <p>$\sqrt3x+y$ 其實就是<strong>內積</strong> $(\sqrt3,1)\cdot(x,y)=|(\sqrt3,1)|\,|(x,y)|\cos\varphi=2\cdot2\cdot\cos\varphi$，$\varphi$ 是兩個向量的夾角。</p>
+      <ul>
+        <li>方向相同（$\varphi=0^\circ$）→ 最大 $4$ → 離 $A$ 最近</li>
+        <li>方向<b>相反</b>（$\varphi=180^\circ$）→ 最小 $-4$ → 離 $A$ 最遠，就是 $P$</li>
+      </ul>
+      <p>所以「赤道上離 $A$ 最遠的點」就是 <b>$A$ 的影子方向的正對面</b>。柯西的「等號要成比例」、疊合的「$\theta=210^\circ$」，說的都是這件事。</p>
+    </details>
+
+    <div class="tip"><b>兩種方法比較</b>：<br>
+      <b>柯西不等式</b>：看到「$x^2+y^2$ 固定，求 $ax+by$ 的最大／最小」就直接套，最快。記得用<strong>等號成立條件（成比例）</strong>找出點，並挑正負號。<br>
+      <b>三角函數疊合</b>：把圓寫成 $(r\cos\theta,r\sin\theta)$，化成 $R\cos(\theta-\alpha)$，最大最小一目了然，<strong>角度也同時算出來</strong>。<br>
+      兩者其實是同一件事：都是內積 $|\vec u||\vec v|\cos\varphi$ 的最大最小。
+    </div>
+  </article>
+
+  <!-- ---------------- 柯西小教室 ---------------- -->
+  <article class="q" data-q="柯西不等式小教室" data-group="柯西不等式">
+    <div class="card">
+      <div class="q-meta"><span class="tag">觀念</span><span class="tag">柯西不等式</span></div>
+      <h3>柯西不等式：其實就是「內積 ≤ 長度相乘」</h3>
+      <p>兩組實數 $(a_1,a_2)$、$(b_1,b_2)$：</p>
+      <p class="eq">$(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)$</p>
+      <p>等號成立 ⇔ $a_1:a_2=b_1:b_2$（成比例，分母為 0 時另外看）。</p>
+      <h4>為什麼成立？</h4>
+      <p>把它們看成兩個向量 $\vec u=(a_1,a_2)$、$\vec v=(b_1,b_2)$：</p>
+      <p class="eq">$\vec u\cdot\vec v=|\vec u||\vec v|\cos\varphi$，而 $\cos^2\varphi\le1$，所以 $(\vec u\cdot\vec v)^2\le|\vec u|^2|\vec v|^2$</p>
+      <p>展開就是柯西不等式。等號成立 ⇔ $\cos\varphi=\pm1$ ⇔ 兩向量<b>平行</b>（成比例）。</p>
+      <p class="muted small">三個數的版本也一樣：$(a_1b_1+a_2b_2+a_3b_3)^2\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)$。</p>
+    </div>
+
+    <div class="card">
+      <h3>什麼時候想到柯西？</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>題目長相</th><th>用法</th></tr></thead>
+        <tbody>
+          <tr><td>已知 $x^2+y^2$（平方和），求 $ax+by$（一次式）的範圍</td><td>直接套，$\vec u=(a,b)$、$\vec v=(x,y)$</td></tr>
+          <tr><td>已知 $ax+by$，求 $x^2+y^2$ 的最小值</td><td>同一條式子反過來用</td></tr>
+          <tr><td>球面上的點到平面的最遠／最近</td><td>三個數的版本</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <details class="step"><summary>✏️ 練習：$x^2+y^2=5$，求 $x+2y$ 的最大值與此時的 $(x,y)$</summary>
+      <p class="eq">$(x+2y)^2\le(1^2+2^2)(x^2+y^2)=5\times5=25\ \Rightarrow\ -5\le x+2y\le5$</p>
+      <p>等號：$\dfrac{x}{1}=\dfrac{y}{2}=t$，代入 $t^2+4t^2=5$，$t=\pm1$。要最大取 $t=1$：$(x,y)=(1,2)$，$x+2y=5$ ✔</p>
+      <div class="answer">最大值 5，在 $(x,y)=(1,2)$</div>
+    </details>
+
+    <details class="step"><summary>✏️ 練習：$3x+4y=10$，求 $x^2+y^2$ 的最小值</summary>
+      <p class="eq">$(3x+4y)^2\le(3^2+4^2)(x^2+y^2)\ \Rightarrow\ 100\le25(x^2+y^2)\ \Rightarrow\ x^2+y^2\ge4$</p>
+      <p>幾何意義：原點到直線 $3x+4y=10$ 的距離是 $\frac{10}{5}=2$，距離平方就是 $4$。</p>
+      <div class="answer">最小值 4</div>
+    </details>
+
+    <div class="tip"><b>口訣</b>：「<strong>乘積和的平方 ≤ 平方和的乘積</strong>」，等號在「<strong>成比例</strong>」時成立。求出最大最小值後，一定要回頭用成比例把點找出來。</div>
+  </article>
+</section>
+
 </main>
 
 <!-- 右下角切換按鈕 -->
