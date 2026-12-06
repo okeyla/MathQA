@@ -89,6 +89,7 @@
   });
 
   // 題目總表（最新的日期在最上面）
+  var hero=document.getElementById('hero');
   var home=document.createElement('section');
   home.className='home';
   var total=0,rows=days.slice().reverse().map(function(day){
@@ -103,7 +104,7 @@
     '<input type="search" class="home-search" placeholder="搜尋主題，例如：機率、三角、柯西" aria-label="搜尋主題"></div>'+
     '<div class="tbl-wrap"><table class="day-table"><thead><tr><th>日期</th><th>主題</th><th>題數</th><th>分類</th></tr></thead>'+
     '<tbody>'+rows.join('')+'</tbody></table></div><p class="muted small home-empty" hidden>找不到符合的主題。</p>';
-  main.insertBefore(home,main.firstChild);
+  main.insertBefore(home,hero.nextSibling);
   home.querySelectorAll('tbody tr').forEach(function(tr){
     var open=function(e){if(e)e.preventDefault();go('#'+tr.dataset.date)};
     tr.addEventListener('click',open);
@@ -134,11 +135,11 @@
     var day=m?days.filter(function(d){return d.dataset.date===m[1]})[0]:null;
     var homeLink='<a href="#all">🏠 題目總表</a>';
     if(!day){ // 總表
-      home.hidden=false;days.forEach(function(d){d.hidden=true});
+      home.hidden=false;hero.hidden=false;days.forEach(function(d){d.hidden=true});
       crumbs.innerHTML='<span class="cr-in"><b>🏠 題目總表</b></span>';
       return;
     }
-    home.hidden=true;
+    home.hidden=true;hero.hidden=true;
     var date=day.dataset.date,st=splitTitle(day);
     days.forEach(function(d){d.hidden=d!==day});
     var qs=day._qs,n=qs.length;
@@ -298,7 +299,7 @@
       });
     });
     window.addEventListener('resize',drawCubic);
-    new MutationObserver(drawCubic).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-accent','data-font']});
+    new MutationObserver(drawCubic).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCubic);
     // 分頁切換後才有寬度，切換時重畫
     document.querySelectorAll('.q-tab,.date-tab').forEach(function(t){t.addEventListener('click',function(){setTimeout(drawCubic,0)})});
@@ -481,52 +482,21 @@
   }
   if(window.renderMathInElement)renderMath();else window.addEventListener('load',renderMath);
 
-  /* ===== 配色／字型切換 ===== */
-  var themes=[['auto','預設（跟隨電腦）','linear-gradient(90deg,#f5f1e8 50%,#16181a 50%)'],['light','淺色','#f5f1e8'],['dark','深色','#16181a']];
-  var accents=[['indigo','靛青藍','#2b55a8'],['jade','翡翠綠','#1f6b52'],['teal','湖水藍','#0f7285'],['crimson','朱砂紅','#b33a2e'],
-               ['rose','胭脂粉','#a8356a'],['amber','琥珀橙','#9a5b00'],['violet','紫藤紫','#6d44a8'],['ink','墨石灰','#3d4650']];
-  var fonts=[['noto','思源黑體粗體','Noto Sans TC','"Noto Sans TC"',900],['huninn','粉圓','Huninn','"Huninn"',400],['iansui','芫荽','Iansui','"Iansui"',400]];
-
-  function cur(attr,def){return root.getAttribute(attr)||def}
-  function build(id,list,attr,key,def,isFont){
-    var box=document.getElementById(id);
-    list.forEach(function(it){
-      var b=document.createElement('button');b.className='opt';b.dataset.v=it[0];
-      if(isFont){b.innerHTML='<span style="font-family:'+it[3].replace(/"/g,"'")+';font-weight:'+it[4]+'">'+it[1]+'</span><small>'+it[2]+'</small>';}
-      else{b.innerHTML='<span class="dot" style="background:'+it[2]+'"></span>'+it[1];}
-      b.onclick=function(){
-        if(it[0]===def)root.removeAttribute(attr);else root.setAttribute(attr,it[0]);
-        store(key,it[0]);sync();
-      };
-      box.appendChild(b);
-    });
-  }
-  build('themeOpts',themes,'data-theme','mq-theme','auto');
-  build('accentOpts',accents,'data-accent','mq-accent','indigo');
-  build('fontOpts',fonts,'data-font','mq-font','noto',true);
-  function sync(){
-    [['themeOpts','data-theme','auto'],['accentOpts','data-accent','indigo'],['fontOpts','data-font','noto']].forEach(function(x){
-      var v=cur(x[1],x[2]);
-      [].forEach.call(document.getElementById(x[0]).children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
-    });
-  }
-  sync();
-
-  var fabs=[].slice.call(document.querySelectorAll('.fab'));
-  function closeAll(except){
-    fabs.forEach(function(f){
-      if(f===except)return;
-      f.setAttribute('aria-expanded','false');document.getElementById(f.dataset.panel).hidden=true;
-    });
-  }
-  fabs.forEach(function(f){
-    f.addEventListener('click',function(e){
-      e.stopPropagation();
-      var p=document.getElementById(f.dataset.panel),open=p.hidden;
-      closeAll(f);p.hidden=!open;f.setAttribute('aria-expanded',open);
-    });
-  });
-  document.querySelectorAll('.panel').forEach(function(p){p.addEventListener('click',function(e){e.stopPropagation()})});
-  document.addEventListener('click',function(){closeAll()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+  /* ===== 首頁：對話框＋學測倒數 ===== */
+  var says=['今天也一起算一題吧！','先自己想，再看提示喔～','錯了沒關係，訂正最重要！','嗶嗶！題目來囉～','一天一題，學測不怕！'];
+  document.getElementById('say').textContent=says[Math.floor(Math.random()*says.length)];
+  (function(){
+    var wk='日一二三四五六',now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var exam=new Date(2027,0,22),d=Math.round((exam-t0)/864e5);
+    document.getElementById('cd-today').textContent=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+'（'+wk[now.getDay()]+'）';
+    if(d>0){
+      document.getElementById('cd-days').textContent=d;
+      document.getElementById('cd-sub').textContent=d>=7?'也就是 '+Math.floor(d/7)+' 週又 '+(d%7)+' 天':'最後衝刺！';
+    }else{
+      document.getElementById('cd-k').textContent=d===0?'就是今天！':'學測辛苦了';
+      document.getElementById('cd-days').textContent=d===0?'加油':'🎉';
+      document.getElementById('cd-unit').textContent='';
+      document.getElementById('cd-sub').textContent=d===0?'深呼吸，你可以的！':'休息一下吧～';
+    }
+  })();
 })();

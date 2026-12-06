@@ -2,35 +2,44 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>
-(function(){try{
-  var d=document.documentElement,
-      t=localStorage.getItem('mq-theme'),a=localStorage.getItem('mq-accent'),f=localStorage.getItem('mq-font');
-  if(t==='light'||t==='dark')d.setAttribute('data-theme',t);
-  if(['jade','teal','crimson','rose','amber','violet','ink'].indexOf(a)>=0)d.setAttribute('data-accent',a);
-  if(f==='huninn'||f==='iansui')d.setAttribute('data-font',f);
-}catch(e){}})();
-</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathQA 學測數學解析</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🐤%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Huninn&family=Iansui&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="style.css?v=20261202">
+<link rel="stylesheet" href="style.css?v=20261206">
 </head>
 <body>
 
-<header class="site-head">
-  <h1>MathQA 學測數學解析</h1>
-  <p>依日期整理的學測數學題目｜先自己想，再看提示，最後對解析</p>
+<header class="top">
+  <a class="brand" href="#all"><i aria-hidden="true">🐤</i>MathQA 學測數學</a>
+  <nav aria-label="主選單"><a href="#all">題目總表</a></nav>
 </header>
 
 <nav class="crumbs" id="dateTabs" aria-label="目前位置"></nav>
 
 <main id="main">
+
+<!-- 首頁：小黃雞＋對話框＋學測倒數 -->
+<div class="hero" id="hero">
+  <p class="bubble" id="say">今天也一起算一題吧！</p>
+  <img class="pic" src="小黃雞.jpg" width="609" height="1069" alt="一群小黃雞在粉紫色背景上玩耍">
+  <section class="count" aria-label="學測倒數">
+    <svg class="spark a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+    <svg class="spark b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+    <p class="count-k" id="cd-k">距離學測還有</p>
+    <p class="count-n"><b id="cd-days">–</b><span id="cd-unit">天</span></p>
+    <p class="count-sub" id="cd-sub"></p>
+    <dl class="dates">
+      <div><dt>今天</dt><dd id="cd-today"></dd></div>
+      <div><dt>學測</dt><dd>2027/1/22（五）</dd></div>
+    </dl>
+  </section>
+</div>
 
 <!-- ================================================================
      每個日期一個 <section class="day" data-date="MMDD" data-title="...">
@@ -1147,26 +1156,8 @@
 
 </main>
 
-<!-- 右下角切換按鈕 -->
-<div class="fab-wrap">
-  <div class="fab-item">
-    <div class="panel" id="panelTheme" hidden>
-      <div class="panel-title">明暗模式</div>
-      <div class="opt-list" id="themeOpts"></div>
-      <div class="panel-title">主題色</div>
-      <div class="opt-list two" id="accentOpts"></div>
-    </div>
-    <button class="fab" data-panel="panelTheme" aria-expanded="false"><span class="ic">🎨</span><span class="lb">配色</span></button>
-  </div>
-  <div class="fab-item">
-    <div class="panel" id="panelFont" hidden>
-      <div class="panel-title">字型</div>
-      <div class="opt-list" id="fontOpts"></div>
-    </div>
-    <button class="fab" data-panel="panelFont" aria-expanded="false"><span class="ic">Aa</span><span class="lb">字型</span></button>
-  </div>
-</div>
+<p class="foot">先自己想，再看提示，最後對解析 🐤</p>
 
-<script src="script.js?v=20261202"></script>
+<script src="script.js?v=20261206"></script>
 </body>
 </html>
