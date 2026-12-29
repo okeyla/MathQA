@@ -474,6 +474,65 @@
     sl.addEventListener('input',draw);draw();
   })();
 
+  /* ===== 12/29 任選兩題看獨立 ===== */
+  (function(){
+    var A=document.getElementById('idA'),B=document.getElementById('idB');if(!A)return;
+    var R=['1011111110','1000101111','0100011110','0101101111','1011001010','1100101111','0111010100','0001111011','0110110110','0111001100'];
+    for(var i=1;i<=10;i++){A.add(new Option(i,i));B.add(new Option(i,i))}
+    A.value=6;B.value=7;
+    function draw(){
+      var a=+A.value-1,b=+B.value-1,n=[[0,0],[0,0]];
+      R.forEach(function(r){n[+r[a]][+r[b]]++});
+      var pa=n[1][0]+n[1][1],pb=n[0][1]+n[1][1],both=n[1][1],T=document.getElementById('idTbl'),I=document.getElementById('idInfo');
+      if(a===b){T.innerHTML='';I.innerHTML='<div class="verdict-box warn">請選兩個不同的題目</div>';return}
+      var qa='第 '+(a+1)+' 題',qb='第 '+(b+1)+' 題';
+      T.innerHTML='<div class="tbl-wrap"><table><thead><tr><th>人數</th><th>'+qb+'對</th><th>'+qb+'錯</th><th>合計</th></tr></thead><tbody>'+
+        '<tr><th>'+qa+'對</th><td><b>'+both+'</b></td><td>'+n[1][0]+'</td><td>'+pa+'</td></tr>'+
+        '<tr><th>'+qa+'錯</th><td>'+n[0][1]+'</td><td>'+n[0][0]+'</td><td>'+(10-pa)+'</td></tr>'+
+        '<tr><th>合計</th><td>'+pb+'</td><td>'+(10-pb)+'</td><td>10</td></tr></tbody></table></div>';
+      var ind=both*10===pa*pb,s=10*both-pa*pb,r=s/Math.sqrt(pa*(10-pa)*pb*(10-pb));
+      I.innerHTML='<div class="row"><span class="k">同時對的比例</span><b>'+both/10+'</b></div>'+
+        '<div class="row"><span class="k">答對率相乘</span><b>'+pa/10+' × '+pb/10+' = '+pa*pb/100+'</b></div>'+
+        '<div class="row"><span class="k">相關係數</span><b>'+(Math.round(r*100)/100).toString().replace('-','−')+'</b></div>'+
+        '<div class="verdict-box'+(ind?'':' warn')+'">'+(ind?'兩個數字相等 → 獨立':'兩個數字不相等 → 不獨立')+'</div>';
+    }
+    A.onchange=B.onchange=draw;draw();
+  })();
+
+  /* ===== 12/29 相關係數散布圖 ===== */
+  (function(){
+    var box=document.getElementById('crBtns');if(!box)return;
+    var sets=[['正相關',[[1,2],[2,4],[3,3],[4,6],[5,5]]],['負相關',[[1,6],[2,4],[3,5],[4,2],[5,3]]],
+      ['完全正相關',[[1,2],[2,3],[3,4],[4,5],[5,6]]],['沒有趨勢',[[1,1.5],[1,6.5],[3,4],[5,1.5],[5,6.5]]],['拋物線',[[1,6],[2,3],[3,2],[4,3],[5,6]]]];
+    var f=function(v){return String(Math.round(v*100)/100).replace('-','−')};
+    function draw(k){
+      [].forEach.call(box.children,function(b,i){b.setAttribute('aria-selected',i===k)});
+      var P=sets[k][1],n=P.length,mx=0,my=0;P.forEach(function(p){mx+=p[0]/n;my+=p[1]/n});
+      var X=function(x){return 30+x*45},Y=function(y){return 235-y*30};
+      var sp=0,sm=0,xx=0,yy=0,dots='';
+      P.forEach(function(p){
+        var a=p[0]-mx,b=p[1]-my,m=a*b;xx+=a*a;yy+=b*b;if(Math.abs(m)<1e-9)m=0;if(m>0)sp+=m;else sm+=m;
+        var c=m>0?'ok':m<0?'bad':'muted';
+        dots+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="7" style="fill:var(--'+c+')"/>'+
+          '<text x="'+(X(p[0])+10)+'" y="'+(Y(p[1])-8)+'" class="fig-xs" style="fill:var(--'+c+')">'+(m>0?'+':'')+f(m)+'</text>';
+      });
+      var s=sp+sm;if(Math.abs(s)<1e-9)s=0;var r=s/Math.sqrt(xx*yy),q=s/xx,cx=X(mx),cy=Y(my);
+      document.getElementById('crPlot').innerHTML=
+        '<rect x="'+cx+'" y="10" width="'+(300-cx)+'" height="'+(cy-10)+'" style="fill:var(--ok-bg)"/><rect x="30" y="'+cy+'" width="'+(cx-30)+'" height="'+(235-cy)+'" style="fill:var(--ok-bg)"/>'+
+        '<rect x="30" y="10" width="'+(cx-30)+'" height="'+(cy-10)+'" style="fill:var(--bad-bg)"/><rect x="'+cx+'" y="'+cy+'" width="'+(300-cx)+'" height="'+(235-cy)+'" style="fill:var(--bad-bg)"/>'+
+        '<line x1="30" y1="235" x2="300" y2="235" class="fig-line"/><line x1="30" y1="235" x2="30" y2="10" class="fig-line"/>'+
+        '<line x1="'+cx+'" y1="10" x2="'+cx+'" y2="235" class="fig-dash"/><line x1="30" y1="'+cy+'" x2="300" y2="'+cy+'" class="fig-dash"/>'+
+        '<line x1="'+X(.5)+'" y1="'+Y(my+q*(.5-mx))+'" x2="'+X(5.5)+'" y2="'+Y(my+q*(5.5-mx))+'" class="fig-arc" style="stroke-width:2.5"/>'+dots+
+        '<text x="'+cx+'" y="251" class="fig-xs muted-t" text-anchor="middle">x 平均 '+f(mx)+'</text><text x="298" y="251" class="fig-xs" text-anchor="end">x</text><text x="18" y="20" class="fig-xs">y</text>'+
+        '<text x="298" y="'+(cy+14)+'" class="fig-xs muted-t" text-anchor="end">y 平均 '+f(my)+'</text>';
+      var msg=['正的贏 → 正相關','負的贏 → 負相關','所有點都在一條直線上 → r = 1','正負剛好抵銷 → r = 0','明明有規律，但不是直線，正負抵銷 → r = 0'][k];
+      document.getElementById('crInfo').innerHTML='<div class="row"><span class="k">正的合計</span><b class="ok-c">'+f(sp)+'</b></div><div class="row"><span class="k">負的合計</span><b class="bad-c">'+f(sm)+'</b></div>'+
+        '<div class="row"><span class="k">相關係數 r</span><b>'+f(r)+'</b></div><div class="verdict-box">'+msg+'</div>';
+    }
+    sets.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='q-tab';b.textContent=s[0];b.onclick=function(){draw(i)};box.appendChild(b)});
+    draw(0);
+  })();
+
   /* ===== KaTeX ===== */
   function renderMath(){
     if(window.renderMathInElement){

@@ -313,3 +313,15 @@ table.day-table{border:3px solid var(--ink);border-radius:22px;box-shadow:var(--
 .q-nav .nav-pos b{color:var(--text)}
 .day-back{color:var(--text)}
 details.step>summary{color:var(--accent)}
+
+/* ===== 12/29 數據分析 ===== */
+.tbl-wrap,.eq{position:relative} /* KaTeX 隱藏文字留在捲動區內，手機才不會被撐寬 */
+table.grid01 th,table.grid01 td{padding:3px 9px;white-space:nowrap}
+.grid01 .v0{color:var(--muted)}
+.grid01 .hc{background:var(--accent-soft)}
+.grid01 .v1.hc{font-weight:700;color:var(--accent)}
+.pick2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.pick2 select{font-size:1rem;border:2px solid var(--ink);border-radius:10px;background:var(--surface);color:var(--text);padding:4px 8px}
+.ftab td:last-child{text-align:left;min-width:11em}
+.ftab td:first-child{white-space:nowrap}
+.q-tab[aria-selected="true"]{background:var(--chick);color:#523f38;border-color:var(--ink)}

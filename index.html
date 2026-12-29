@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261229">
 </head>
 <body>
 
@@ -1154,10 +1154,310 @@
   </article>
 </section>
 
+<section class="day" data-date="1229" data-title="12/29 數據分析・相關係數">
+  <div class="day-head">
+    <h2>12/29 主題：看懂表格、獨立、相關係數</h2>
+    <p class="muted">一題「最高溫」表格推理，一個「10 位同學作答」題組（三小題），最後把相關係數的公式一次整理好。</p>
+    <div class="chips">
+      <span class="chip">數據判讀</span><span class="chip">獨立事件</span><span class="chip">相關係數</span><span class="chip">中位數</span><span class="chip">組合機率</span>
+    </div>
+  </div>
+
+  <div class="q-tabs" role="tablist" aria-label="題目"></div>
+
+  <!-- ---------------- 最高溫 ---------------- -->
+  <article class="q" data-q="Q1 東西兩區最高溫" data-group="表格推理">
+    <div class="card">
+      <div class="q-meta"><span class="tag">單選題</span><span class="tag">數據判讀</span></div>
+      <h3>兩區取最大值，全市的天數怎麼分布？</h3>
+      <p>一座城市分東、西兩區。每天<strong>全市的最高溫＝兩區最高溫中比較大的那個</strong>。某月（30 天）兩區每日最高溫的分布：</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>溫度 $t$</th><th>$18\le t\lt24$</th><th>$24\le t\lt30$</th><th>$30\le t\lt36$</th><th>$36\le t$</th></tr></thead>
+        <tbody>
+          <tr><th>東區（天）</th><td>0</td><td>11</td><td>14</td><td>5</td></tr>
+          <tr><th>西區（天）</th><td>3</td><td>12</td><td>15</td><td>0</td></tr>
+          <tr class="hl"><th>全市（天）</th><td>$A$</td><td>$B$</td><td>$C$</td><td>$D$</td></tr>
+        </tbody>
+      </table></div>
+      <p>哪一個可能是 $(A,B,C,D)$？</p>
+      <ul class="opts">
+        <li>(1) $(0,15,15,0)$</li><li>(2) $(3,12,15,5)$</li><li>(3) $(0,9,16,5)$</li><li>(4) $(3,7,15,5)$</li><li>(5) $(0,12,13,5)$</li>
+      </ul>
+      <details class="photo"><summary>看原題照片</summary><img loading="lazy" src="1229/IMG_0467.jpeg" alt="原題照片 最高溫"></details>
+    </div>
+
+    <details class="step hint"><summary>💡 提示（先想想看）</summary>
+      <p>把每天想成「東西兩區比賽，<strong>熱的那邊代表全市</strong>」。那麼全市的溫度，有可能比東區還低嗎？</p>
+    </details>
+
+    <details class="step"><summary>📘 白話解析</summary>
+      <p>只要記住一句話：<strong>取最大值，只會往上升，不會往下掉。</strong>把四個溫度區間叫做「1 樓、2 樓、3 樓、4 樓」，全市每天住的樓層，一定不低於東區，也不低於西區。</p>
+      <h4>Step 1　先看 1 樓：$A=0$</h4>
+      <p>東區從來沒住過 1 樓（0 天）。全市不會比東區低，所以全市也沒有 1 樓。→ 刪掉 (2)、(4)。</p>
+      <h4>Step 2　再看 4 樓：$D=5$</h4>
+      <p>東區有 5 天在 4 樓，那 5 天全市一定也在 4 樓。西區從沒上過 4 樓，不會多出別的天。→ 刪掉 (1)。</p>
+      <h4>Step 3　最後看 2 樓：$B\le11$</h4>
+      <p>全市要在 2 樓，東區當天也必須在 2 樓（東區沒有 1 樓，再高就不行了）。東區在 2 樓只有 11 天，所以 $B$ 最多 11。→ $B=12$ 的 (5) 刪掉。</p>
+      <h4>Step 4　確認 (3) 真的做得到</h4>
+      <p>東區在 2 樓的 11 天裡，只要有 <strong>2 天</strong>西區剛好在 3 樓，那 2 天全市就被「拉上」3 樓：</p>
+      <p class="eq">$B=11-2=9,\qquad C=14+2=16$</p>
+      <p>加起來 $0+9+16+5=30$ 天 ✔</p>
+      <div class="answer">答案：(3)</div>
+    </details>
+
+    <details class="step"><summary>🔎 五個選項逐一檢查</summary>
+      <ul class="verdict">
+        <li class="bad">(1) ✘　$D=0$ 不行，東區有 5 天超過 36 度。</li>
+        <li class="bad">(2) ✘　$A=3$ 不行；而且加起來是 35 天，超過 30 天。</li>
+        <li class="ok">(3) ✔　$A=0$、$D=5$、$B=9\le11$，總和 30。</li>
+        <li class="bad">(4) ✘　$A=3$ 不行。總和雖然是 30，但東區沒有低於 24 度的日子。</li>
+        <li class="bad">(5) ✘　$B=12$ 超過上限 11。</li>
+      </ul>
+    </details>
+
+    <div class="tip"><b>考點與陷阱</b>：看到 $9$ 比東區的 $11$、西區的 $12$ 都小，很容易以為「不可能」而把 (3) 刪掉。其實取最大值會把日子往高溫那邊搬，低溫區的天數<strong>變少才正常</strong>。</div>
+  </article>
+
+  <!-- ---------------- 題組 18 ---------------- -->
+  <article class="q" data-q="Q2 哪兩題不獨立（第 18 題）" data-group="10 位同學作答題組">
+    <div class="card">
+      <div class="q-meta"><span class="tag">單選題</span><span class="tag">114 全真模擬 數B</span><span class="tag">獨立事件</span></div>
+      <h3>哪兩題的答題狀況「不是獨立」的？</h3>
+      <p>某課程有 10 位同學（座號 1～10），考了 10 題，答對得 1 分，答錯或沒寫得 0 分。結果如下表（1＝對、0＝錯）：</p>
+      <div class="tbl-wrap"><table class="grid01"><thead><tr><th>座號＼題號</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th class="hc">6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>分數</th></tr></thead><tbody><tr><th>1</th><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1 hc">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td><b>8</b></td></tr><tr><th>2</th><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td class="v0">0</td><td class="v1">1</td><td class="v0 hc">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td><b>6</b></td></tr><tr><th>3</th><td class="v0">0</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td class="v0">0</td><td class="v1 hc">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td><b>5</b></td></tr><tr><th>4</th><td class="v0">0</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0 hc">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td><b>7</b></td></tr><tr><th>5</th><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0 hc">0</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v0">0</td><td><b>5</b></td></tr><tr><th>6</th><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td class="v1">1</td><td class="v0 hc">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td><b>7</b></td></tr><tr><th>7</th><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v1 hc">1</td><td class="v0">0</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td><b>5</b></td></tr><tr><th>8</th><td class="v0">0</td><td class="v0">0</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1 hc">1</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td><b>6</b></td></tr><tr><th>9</th><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1 hc">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td><b>6</b></td></tr><tr><th>10</th><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0 hc">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td><b>5</b></td></tr></tbody></table></div>
+      <ul class="opts">
+        <li>(1) 第 4 題與第 6 題</li><li>(2) 第 5 題與第 6 題</li><li>(3) 第 6 題與第 7 題</li><li>(4) 第 6 題與第 8 題</li><li>(5) 第 6 題與第 9 題</li>
+      </ul>
+      <details class="photo"><summary>看原題照片（第 18～20 題）</summary><img loading="lazy" src="1229/IMG_0466.jpeg" alt="原題照片 題組 18 到 20"></details>
+    </div>
+
+    <details class="step hint"><summary>💡 提示（先想想看）</summary>
+      <p>「獨立」的白話是：<strong>知道其中一題的結果，對猜另一題沒有幫助。</strong>五個選項都有第 6 題，所以先把「第 6 題答對的人」圈出來。</p>
+    </details>
+
+    <details class="step"><summary>📘 白話解析</summary>
+      <h4>Step 1　圈出第 6 題答對的人</h4>
+      <p>是 1、3、7、8、9 號，共 <strong>5 人</strong>。</p>
+      <h4>Step 2　比較兩個答對率</h4>
+      <p>獨立的話，「全班的答對率」和「這 5 人的答對率」要<strong>一模一樣</strong>。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>題號</th><th>全班 10 人</th><th>第 6 題對的 5 人</th><th>一樣嗎？</th></tr></thead>
+        <tbody>
+          <tr><td>第 4 題</td><td>6 人對，60%</td><td>3 人對，60%</td><td>一樣，獨立</td></tr>
+          <tr><td>第 5 題</td><td>6 人對，60%</td><td>3 人對，60%</td><td>一樣，獨立</td></tr>
+          <tr class="hl"><td><b>第 7 題</b></td><td><b>8 人對，80%</b></td><td><b>3 人對，60%</b></td><td><b>不一樣！</b></td></tr>
+          <tr><td>第 8 題</td><td>8 人對，80%</td><td>4 人對，80%</td><td>一樣，獨立</td></tr>
+          <tr><td>第 9 題</td><td>8 人對，80%</td><td>4 人對，80%</td><td>一樣，獨立</td></tr>
+        </tbody>
+      </table></div>
+      <div class="answer">答案：(3) 第 6 題與第 7 題</div>
+      <h4>考卷上的正式寫法</h4>
+      <p>獨立的定義是 $P(A\cap B)=P(A)\,P(B)$。設 $A$＝第 6 題對、$B$＝第 7 題對：</p>
+      <p class="eq">$P(A\cap B)=\dfrac{3}{10}=0.3,\qquad P(A)P(B)=\dfrac{5}{10}\times\dfrac{8}{10}=0.4$</p>
+      <p>$0.3\ne0.4$，所以不獨立。</p>
+    </details>
+
+    <details class="step" open><summary>🧪 動手試：任選兩題，看是否獨立</summary>
+      <div class="pick2">
+        <label>第 <select id="idA" aria-label="第一題"></select> 題</label>
+        <span>和</span>
+        <label>第 <select id="idB" aria-label="第二題"></select> 題</label>
+      </div>
+      <div id="idTbl"></div>
+      <div class="cb-info" id="idInfo"></div>
+    </details>
+
+    <div class="tip"><b>考點與陷阱</b>：獨立不是「兩題長得不像」或「沒有同時答對的人」。只有一個標準：<strong>同時對的比例＝兩個答對率相乘</strong>。</div>
+  </article>
+
+  <!-- ---------------- 題組 19 ---------------- -->
+  <article class="q" data-q="Q3 9 號與 10 號的相關係數（第 19 題）" data-group="10 位同學作答題組">
+    <div class="card">
+      <div class="q-meta"><span class="tag">非選擇題</span><span class="tag">114 全真模擬 數B</span><span class="tag">相關係數</span></div>
+      <h3>兩位同學的作答情形，相關係數是多少？</h3>
+      <p>延續上一題的表格，求 9 號同學與 10 號同學作答情形的相關係數。</p>
+      <div class="tbl-wrap"><table class="grid01"><thead><tr><th>座號＼題號</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>分數</th></tr></thead><tbody><tr><th>9</th><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td><b>6</b></td></tr><tr><th>10</th><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td><td class="v0">0</td><td><b>5</b></td></tr></tbody></table></div>
+    </div>
+
+    <details class="step hint"><summary>💡 提示（先想想看）</summary>
+      <p>把兩列數字當成兩組資料：$x$ 是 9 號的 10 個數，$y$ 是 10 號的 10 個數。<strong>先算相關係數的分子</strong>，說不定分母根本不用算。</p>
+    </details>
+
+    <details class="step"><summary>📘 白話解析（捷徑：先算分子）</summary>
+      <p>相關係數在問：<strong>「一個人比自己平均高的時候，另一個人是不是也常常比較高？」</strong></p>
+      <h4>Step 1　數三個數字</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>要數的東西</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>9 號對幾題（$\sum x_i$）</td><td>6 題，平均 $\bar x=0.6$</td></tr>
+          <tr><td>10 號對幾題（$\sum y_i$）</td><td>5 題，平均 $\bar y=0.5$</td></tr>
+          <tr><td>兩人<b>同時</b>答對幾題（$\sum x_iy_i$）</td><td>第 2、3、8 題，共 3 題</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted small">為什麼 $\sum x_iy_i$ 是「同時答對」？因為只有 $1\times1=1$，其他 $1\times0$、$0\times0$ 都是 0。</p>
+      <h4>Step 2　算分子</h4>
+      <p class="eq">$\sum x_iy_i-n\,\bar x\,\bar y=3-10\times0.6\times0.5=3-3=0$</p>
+      <h4>Step 3　分子是 0，答案就是 0</h4>
+      <p>兩人都有對有錯，分母不是 0，所以</p>
+      <p class="eq">$r=\dfrac{0}{\text{正數}}=0$</p>
+      <div class="answer">答案：$r=0$（沒有直線相關）</div>
+    </details>
+
+    <details class="step"><summary>📘 用原始公式驗算（一格一格算）</summary>
+      <p>$x_i-\bar x$ 只有兩種值：對是 $0.4$、錯是 $-0.6$。$y_i-\bar y$ 也只有兩種：對是 $0.5$、錯是 $-0.5$。10 題分成四種情況：</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>情況</th><th>題數</th><th>兩個偏差相乘</th><th>小計</th></tr></thead>
+        <tbody>
+          <tr><td>兩人都對（2、3、8）</td><td>3</td><td>$0.4\times0.5=0.2$</td><td>$0.6$</td></tr>
+          <tr><td>只有 9 號對（5、6、9）</td><td>3</td><td>$0.4\times(-0.5)=-0.2$</td><td>$-0.6$</td></tr>
+          <tr><td>只有 10 號對（4、7）</td><td>2</td><td>$(-0.6)\times0.5=-0.3$</td><td>$-0.6$</td></tr>
+          <tr><td>兩人都錯（1、10）</td><td>2</td><td>$(-0.6)\times(-0.5)=0.3$</td><td>$0.6$</td></tr>
+          <tr class="hl"><td><b>合計</b></td><td>10</td><td></td><td><b>0</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>正的和負的剛好抵銷，所以 $r=0$ ✔</p>
+    </details>
+
+    <div class="tip"><b>和上一題連起來看</b>：對 0／1 這種資料，「分子＝0」就是「同時對的比例＝兩個答對率相乘」，也就是<strong>獨立</strong>。所以第 18、19 題其實在算同一件事。但這只適用於 0／1 資料，一般資料 $r=0$ 不代表獨立。</div>
+  </article>
+
+  <!-- ---------------- 題組 20 ---------------- -->
+  <article class="q" data-q="Q4 中位數是 6 的機率（第 20 題）" data-group="10 位同學作答題組">
+    <div class="card">
+      <div class="q-meta"><span class="tag">非選擇題</span><span class="tag">114 全真模擬 數B</span><span class="tag">中位數・組合</span></div>
+      <h3>任選 3 人，分數的中位數是 6 的機率</h3>
+      <p>延續同一張表格，10 位同學的分數依座號是 $8,6,5,7,5,7,5,6,6,5$。從中任選 3 位，求這 3 位分數的中位數為 6 的機率。</p>
+    </div>
+
+    <details class="step hint"><summary>💡 提示（先想想看）</summary>
+      <p>3 個人排隊，中位數就是<strong>站中間的人</strong>。把 10 個人分成「比 6 小、剛好 6、比 6 大」三堆，想想中間那個人要是 6，兩邊可以是誰。</p>
+    </details>
+
+    <details class="step"><summary>📘 白話解析</summary>
+      <h4>Step 1　分三堆</h4>
+      <div class="case-grid">
+        <div class="case"><div class="case-h">小（5 分）</div><p>3、5、7、10 號</p><p class="case-r">4 人</p></div>
+        <div class="case"><div class="case-h">剛好 6 分</div><p>2、8、9 號</p><p class="case-r">3 人</p></div>
+        <div class="case"><div class="case-h">大（7、8 分）</div><p>1、4、6 號</p><p class="case-r">3 人</p></div>
+      </div>
+      <h4>Step 2　看選到幾個「6 分的人」</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>選到幾個 6 分</th><th>另外的人</th><th>選法</th></tr></thead>
+        <tbody>
+          <tr><td>1 個</td><td>一定要「一小一大」，6 才會在中間</td><td>$3\times4\times3=36$</td></tr>
+          <tr><td>2 個</td><td>剩下 1 人隨便選（從非 6 分的 7 人）</td><td>$C^3_2\times7=21$</td></tr>
+          <tr><td>3 個</td><td>沒有別人</td><td>$C^3_3=1$</td></tr>
+          <tr class="hl"><td colspan="2"><b>合計</b></td><td><b>58</b></td></tr>
+        </tbody>
+      </table></div>
+      <h4>Step 3　除以全部選法</h4>
+      <p class="eq">$P=\dfrac{58}{C^{10}_3}=\dfrac{58}{120}=\dfrac{29}{60}$</p>
+      <div class="answer">答案：$\dfrac{29}{60}$</div>
+    </details>
+
+    <details class="step"><summary>🔁 另解：用全部減掉「不是 6」的（驗算）</summary>
+      <p>中位數比 6 小：3 人裡<strong>至少 2 個</strong>是小的。中位數比 6 大：<strong>至少 2 個</strong>是大的。</p>
+      <p class="eq">$\text{小：}C^4_2\times6+C^4_3=36+4=40\qquad\text{大：}C^3_2\times7+C^3_3=21+1=22$</p>
+      <p class="eq">$120-40-22=58$ ✔</p>
+    </details>
+
+    <div class="tip"><b>考點與陷阱</b>：① 最常漏掉「選到兩個 6」的情況，例如 $(5,6,6)$ 和 $(6,6,8)$，中間也是 6。② 7 分和 8 分不用分開算，「比 6 大」就是同一堆。</div>
+  </article>
+
+  <!-- ---------------- 公式整理 ---------------- -->
+  <article class="q" data-q="📊 相關係數公式整理" data-group="相關係數公式">
+    <div class="card">
+      <div class="q-meta"><span class="tag">公式整理</span><span class="tag">平均・標準差・相關係數・迴歸線</span></div>
+      <h3>相關係數 $r$：兩組數據「同進同退」的程度</h3>
+      <p>例如「讀書時數」和「成績」：時數比平均多的人，成績是不是也常比平均高？$r$ 就是把這件事變成一個 $-1$ 到 $1$ 之間的數字。</p>
+      <div class="case-grid">
+        <div class="case"><div class="case-h">$r>0$　正相關</div><p>一個變大，另一個<b>傾向變大</b></p><p class="muted small">讀書時數與成績</p></div>
+        <div class="case"><div class="case-h">$r=0$　無直線相關</div><p>看不出直線趨勢</p><p class="muted small">9 號與 10 號的作答</p></div>
+        <div class="case"><div class="case-h">$r&lt;0$　負相關</div><p>一個變大，另一個<b>傾向變小</b></p><p class="muted small">氣溫與熱飲銷量</p></div>
+      </div>
+    </div>
+
+    <details class="step" open><summary>🧪 先看圖：四個區域的拔河</summary>
+      <p>用兩條平均線把圖切成四塊。每個點算「兩個偏差相乘」：右上、左下是<b class="ok-c">正</b>，左上、右下是<b class="bad-c">負</b>。<strong>正的贏就是正相關，負的贏就是負相關。</strong></p>
+      <div class="presets" id="crBtns"></div>
+      <div class="body-fig"><svg class="fig big" id="crPlot" viewBox="0 0 320 260" aria-label="散布圖與平均線"></svg></div>
+      <div class="cb-info" id="crInfo"></div>
+    </details>
+
+    <details class="step" open><summary>📘 公式一覽（由上往下，一層疊一層）</summary>
+      <div class="tbl-wrap"><table class="ftab">
+        <thead><tr><th>名稱</th><th>公式</th><th>白話</th></tr></thead>
+        <tbody>
+          <tr><td>平均數</td><td>$\bar x=\dfrac{1}{n}\sum x_i$</td><td>全部加起來平分</td></tr>
+          <tr><td>偏差</td><td>$x_i-\bar x$</td><td>比平均高多少（可正可負）</td></tr>
+          <tr><td>變異數</td><td>$\sigma_x^2=\dfrac1n\sum(x_i-\bar x)^2$<div style="margin-top:12px">$=\dfrac1n\sum x_i^2-\bar x^2$</div></td><td>偏差平方的平均。下面那行是「平方的平均 − 平均的平方」</td></tr>
+          <tr><td>標準差</td><td>$\sigma_x=\sqrt{\sigma_x^2}$</td><td>數據分散的程度，單位和原數據相同</td></tr>
+          <tr><td>標準化</td><td>$x_i'=\dfrac{x_i-\bar x}{\sigma_x}$</td><td>比平均高「幾個標準差」，沒有單位</td></tr>
+          <tr class="hl"><td><b>相關係數</b></td><td>$r=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\sqrt{\sum(y_i-\bar y)^2}}$</td><td>分子看「同進同退」，分母把單位除掉</td></tr>
+          <tr><td>迴歸直線</td><td>$y-\bar y=r\cdot\dfrac{\sigma_y}{\sigma_x}(x-\bar x)$</td><td>最貼近所有點的直線，一定通過 $(\bar x,\bar y)$</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="step"><summary>📘 相關係數的三種寫法，什麼時候用哪個？</summary>
+      <h4>① 定義式：平均數是整數時</h4>
+      <p class="eq">$r=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\sqrt{\sum(y_i-\bar y)^2}}$</p>
+      <h4>② 展開式：平均數是小數，或數據是 0／1 時</h4>
+      <p class="eq">$r=\dfrac{\sum x_iy_i-n\bar x\bar y}{\sqrt{\sum x_i^2-n\bar x^2}\sqrt{\sum y_i^2-n\bar y^2}}$</p>
+      <p>第 19 題就是用這個，分子一行就算完。</p>
+      <h4>③ 標準化式：題目給標準化數據時</h4>
+      <p class="eq">$r=\dfrac1n\sum x_i'y_i'$</p>
+      <p>三個式子算出來一定一樣，選好算的就對了。</p>
+    </details>
+
+    <details class="step"><summary>✏️ 完整示範：5 筆資料從頭算到尾</summary>
+      <p>5 位同學的讀書時數 $x$ 和小考成績 $y$。先算平均：$\bar x=3$、$\bar y=4$，再填表：</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>$x$</th><th>$y$</th><th>$x-\bar x$</th><th>$y-\bar y$</th><th>相乘</th><th>$(x-\bar x)^2$</th><th>$(y-\bar y)^2$</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>−2</td><td>−2</td><td>4</td><td>4</td><td>4</td></tr>
+          <tr><td>2</td><td>4</td><td>−1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>3</td><td>3</td><td>0</td><td>−1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>4</td><td>6</td><td>1</td><td>2</td><td>2</td><td>1</td><td>4</td></tr>
+          <tr><td>5</td><td>5</td><td>2</td><td>1</td><td>2</td><td>4</td><td>1</td></tr>
+          <tr class="hl"><td colspan="2"><b>合計</b></td><td>0</td><td>0</td><td><b>8</b></td><td><b>10</b></td><td><b>10</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="eq">$r=\dfrac{8}{\sqrt{10}\sqrt{10}}=0.8$</p>
+      <p>迴歸直線：斜率也可以直接用「相乘合計 ÷ $(x-\bar x)^2$ 合計」$=\dfrac{8}{10}=0.8$，再通過 $(3,4)$：</p>
+      <p class="eq">$y-4=0.8(x-3)\ \Rightarrow\ y=0.8x+1.6$</p>
+      <p class="muted small">檢查小技巧：兩欄偏差的合計一定是 0，不是 0 就代表算錯了。</p>
+      <div class="answer">$r=0.8$，正相關</div>
+    </details>
+
+    <details class="step"><summary>✏️ 再練一題：第 18 題的第 6、7 題，相關係數是多少？</summary>
+      <p>第 6 題 5 人對、第 7 題 8 人對、同時對 3 人。0／1 資料的 $x_i^2=x_i$，所以 $\sum x_i^2=5$、$\sum y_i^2=8$：</p>
+      <p class="eq">$r=\dfrac{3-10(0.5)(0.8)}{\sqrt{5-10(0.5)^2}\sqrt{8-10(0.8)^2}}=\dfrac{-1}{\sqrt{2.5}\sqrt{1.6}}=\dfrac{-1}{2}$</p>
+      <p>不是 0，和「不獨立」的答案吻合。負號表示：第 6 題對的人，第 7 題答對率反而比較低。</p>
+      <div class="answer">$r=-0.5$</div>
+    </details>
+
+    <details class="step"><summary>⚠️ 選擇題最愛考的性質</summary>
+      <ul class="verdict">
+        <li class="ok">✔ $-1\le r\le1$，而且沒有單位。公分改成公尺，$r$ 不變。</li>
+        <li class="ok">✔ 每個數據都加上同一個數，$r$ 不變。</li>
+        <li class="ok">✔ 令 $x'=ax+b$、$y'=cy+d$：$ac>0$ 時 $r$ 不變；$ac&lt;0$ 時 $r$ 只<b>變號</b>。</li>
+        <li class="ok">✔ $r=1$ 或 $-1$：所有點剛好在一條斜直線上。</li>
+        <li class="ok">✔ 迴歸直線斜率的正負和 $r$ 相同。</li>
+        <li class="bad">✘ 「$r=0$ 就是兩者沒關係」錯！只是沒有<b>直線</b>關係，可能是拋物線（上面的互動圖可以看到）。</li>
+        <li class="bad">✘ 「$r$ 越大，直線越陡」錯！$|r|$ 看的是點有多<b>貼近</b>直線，陡不陡是斜率 $r\cdot\frac{\sigma_y}{\sigma_x}$。</li>
+        <li class="bad">✘ 「$r$ 很高就是有因果關係」錯！冰淇淋銷量和溺水人數一起上升，是因為天氣熱。</li>
+      </ul>
+    </details>
+
+    <div class="tip"><b>作答口訣</b>：<strong>一平均、二偏差、三相乘、四平方、五相除</strong>。動手前先算分子，分子是 0 就直接寫 $r=0$。</div>
+  </article>
+</section>
+
 </main>
 
 <p class="foot">先自己想，再看提示，最後對解析 🐤</p>
 
-<script src="script.js?v=20261206"></script>
+<script src="script.js?v=20261229"></script>
 </body>
 </html>
