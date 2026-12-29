@@ -1307,39 +1307,48 @@
       <p>把兩列數字當成兩組資料：$x$ 是 9 號的 10 個數，$y$ 是 10 號的 10 個數。<strong>先算相關係數的分子</strong>，說不定分母根本不用算。</p>
     </details>
 
-    <details class="step"><summary>📘 白話解析（捷徑：先算分子）</summary>
-      <p>相關係數在問：<strong>「一個人比自己平均高的時候，另一個人是不是也常常比較高？」</strong></p>
-      <h4>Step 1　數三個數字</h4>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>要數的東西</th><th>結果</th></tr></thead>
+    <details class="step"><summary>📘 白話解析：把數列抽出來，帶入公式</summary>
+      <h4>Step 1　從表格抽出兩個數列</h4>
+      <p>9 號那一列叫做 $x$，10 號那一列叫做 $y$，照題號 1 到 10 排好：</p>
+      <p class="eq">$x:\ 0,\,1,\,1,\,0,\,1,\,1,\,0,\,1,\,1,\,0$</p>
+      <p class="eq">$y:\ 0,\,1,\,1,\,1,\,0,\,0,\,1,\,1,\,0,\,0$</p>
+      <p>同一題上下對齊，就是一對 $(x_i,y_i)$，共有 $n=10$ 對。</p>
+      <h4>Step 2　算兩個平均數</h4>
+      <p class="eq">$\bar x=\dfrac{0+1+1+0+1+1+0+1+1+0}{10}=\dfrac{6}{10}=0.6$</p>
+      <p class="eq">$\bar y=\dfrac{0+1+1+1+0+0+1+1+0+0}{10}=\dfrac{5}{10}=0.5$</p>
+      <h4>Step 3　看公式需要什麼</h4>
+      <p class="eq">$r=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\sqrt{\sum(y_i-\bar y)^2}}$</p>
+      <p>要三個合計：<b>相乘</b>的合計放分子，兩個<b>平方</b>的合計放分母。所以每個數先減掉自己的平均，再相乘、再平方：</p>
+      <div class="tbl-wrap"><table class="grid01">
+        <thead><tr><th>題號</th><th>$x_i$</th><th>$y_i$</th><th>$x_i-0.6$</th><th>$y_i-0.5$</th><th>相乘</th><th>$(x_i-0.6)^2$</th><th>$(y_i-0.5)^2$</th></tr></thead>
         <tbody>
-          <tr><td>9 號對幾題（$\sum x_i$）</td><td>6 題，平均 $\bar x=0.6$</td></tr>
-          <tr><td>10 號對幾題（$\sum y_i$）</td><td>5 題，平均 $\bar y=0.5$</td></tr>
-          <tr><td>兩人<b>同時</b>答對幾題（$\sum x_iy_i$）</td><td>第 2、3、8 題，共 3 題</td></tr>
+          <tr><td>1</td><td><b>0</b></td><td><b>0</b></td><td>−0.6</td><td>−0.5</td><td class="ok-c">0.3</td><td>0.36</td><td>0.25</td></tr>
+          <tr><td>2</td><td><b>1</b></td><td><b>1</b></td><td>0.4</td><td>0.5</td><td class="ok-c">0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>3</td><td><b>1</b></td><td><b>1</b></td><td>0.4</td><td>0.5</td><td class="ok-c">0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>4</td><td><b>0</b></td><td><b>1</b></td><td>−0.6</td><td>0.5</td><td class="bad-c">−0.3</td><td>0.36</td><td>0.25</td></tr>
+          <tr><td>5</td><td><b>1</b></td><td><b>0</b></td><td>0.4</td><td>−0.5</td><td class="bad-c">−0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>6</td><td><b>1</b></td><td><b>0</b></td><td>0.4</td><td>−0.5</td><td class="bad-c">−0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>7</td><td><b>0</b></td><td><b>1</b></td><td>−0.6</td><td>0.5</td><td class="bad-c">−0.3</td><td>0.36</td><td>0.25</td></tr>
+          <tr><td>8</td><td><b>1</b></td><td><b>1</b></td><td>0.4</td><td>0.5</td><td class="ok-c">0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>9</td><td><b>1</b></td><td><b>0</b></td><td>0.4</td><td>−0.5</td><td class="bad-c">−0.2</td><td>0.16</td><td>0.25</td></tr>
+          <tr><td>10</td><td><b>0</b></td><td><b>0</b></td><td>−0.6</td><td>−0.5</td><td class="ok-c">0.3</td><td>0.36</td><td>0.25</td></tr>
+          <tr class="hl"><td><b>合計</b></td><td><b>6</b></td><td><b>5</b></td><td>0</td><td>0</td><td><b>0</b></td><td><b>2.4</b></td><td><b>2.5</b></td></tr>
         </tbody>
       </table></div>
-      <p class="muted small">為什麼 $\sum x_iy_i$ 是「同時答對」？因為只有 $1\times1=1$，其他 $1\times0$、$0\times0$ 都是 0。</p>
-      <h4>Step 2　算分子</h4>
-      <p class="eq">$\sum x_iy_i-n\,\bar x\,\bar y=3-10\times0.6\times0.5=3-3=0$</p>
-      <h4>Step 3　分子是 0，答案就是 0</h4>
-      <p>兩人都有對有錯，分母不是 0，所以</p>
-      <p class="eq">$r=\dfrac{0}{\text{正數}}=0$</p>
-      <div class="answer">答案：$r=0$（沒有直線相關）</div>
+      <h4>Step 4　把三個合計帶進去</h4>
+      <p class="eq">$r=\dfrac{0}{\sqrt{2.4}\,\sqrt{2.5}}=\dfrac{0}{\sqrt6}=0$</p>
+      <p>相乘那一欄，正的合計是 $1.2$，負的合計是 $-1.2$，剛好抵銷。白話就是：10 號的表現，沒有跟著 9 號一起變好或變差的直線趨勢。</p>
+      <div class="answer">答案：$r=0$</div>
     </details>
 
-    <details class="step"><summary>📘 用原始公式驗算（一格一格算）</summary>
-      <p>$x_i-\bar x$ 只有兩種值：對是 $0.4$、錯是 $-0.6$。$y_i-\bar y$ 也只有兩種：對是 $0.5$、錯是 $-0.5$。10 題分成四種情況：</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>情況</th><th>題數</th><th>兩個偏差相乘</th><th>小計</th></tr></thead>
-        <tbody>
-          <tr><td>兩人都對（2、3、8）</td><td>3</td><td>$0.4\times0.5=0.2$</td><td>$0.6$</td></tr>
-          <tr><td>只有 9 號對（5、6、9）</td><td>3</td><td>$0.4\times(-0.5)=-0.2$</td><td>$-0.6$</td></tr>
-          <tr><td>只有 10 號對（4、7）</td><td>2</td><td>$(-0.6)\times0.5=-0.3$</td><td>$-0.6$</td></tr>
-          <tr><td>兩人都錯（1、10）</td><td>2</td><td>$(-0.6)\times(-0.5)=0.3$</td><td>$0.6$</td></tr>
-          <tr class="hl"><td><b>合計</b></td><td>10</td><td></td><td><b>0</b></td></tr>
-        </tbody>
-      </table></div>
-      <p>正的和負的剛好抵銷，所以 $r=0$ ✔</p>
+    <details class="step"><summary>⚡ 考試捷徑：先算分子，不用填整張表</summary>
+      <p>分子可以展開成比較好算的樣子：</p>
+      <p class="eq">$\sum(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-n\,\bar x\,\bar y$</p>
+      <p>把兩個數列上下相乘再加起來：</p>
+      <p class="eq">$\sum x_iy_i=0{\cdot}0+1{\cdot}1+1{\cdot}1+0{\cdot}1+1{\cdot}0+1{\cdot}0+0{\cdot}1+1{\cdot}1+1{\cdot}0+0{\cdot}0=3$</p>
+      <p class="muted small">只有 $1\times1=1$，其他都是 0，所以直接數「兩人同時答對幾題」就好：第 2、3、8 題，共 3 題。</p>
+      <p class="eq">$\text{分子}=3-10\times0.6\times0.5=3-3=0$</p>
+      <p>分子是 0，而兩人都有對有錯，分母不是 0，所以直接寫 $r=0$，分母不用算。</p>
     </details>
 
     <div class="tip"><b>和上一題連起來看</b>：對 0／1 這種資料，「分子＝0」就是「同時對的比例＝兩個答對率相乘」，也就是<strong>獨立</strong>。所以第 18、19 題其實在算同一件事。但這只適用於 0／1 資料，一般資料 $r=0$ 不代表獨立。</div>
@@ -1354,29 +1363,44 @@
     </div>
 
     <details class="step hint"><summary>💡 提示（先想想看）</summary>
-      <p>3 個人排隊，中位數就是<strong>站中間的人</strong>。把 10 個人分成「比 6 小、剛好 6、比 6 大」三堆，想想中間那個人要是 6，兩邊可以是誰。</p>
+      <p>3 個人由低分到高分排好，中位數就是<strong>站中間的人</strong>。先把中間固定成 6 分，再想頭和尾可以是誰。頭尾也可以是 6 分嗎？</p>
     </details>
 
-    <details class="step"><summary>📘 白話解析</summary>
-      <h4>Step 1　分三堆</h4>
+    <details class="step"><summary>📘 白話解析：先固定中間是 6 分，再挑頭尾</summary>
+      <h4>Step 1　把 10 人分成三堆</h4>
       <div class="case-grid">
-        <div class="case"><div class="case-h">小（5 分）</div><p>3、5、7、10 號</p><p class="case-r">4 人</p></div>
+        <div class="case"><div class="case-h">比 6 小（5 分）</div><p>3、5、7、10 號</p><p class="case-r">4 人</p></div>
         <div class="case"><div class="case-h">剛好 6 分</div><p>2、8、9 號</p><p class="case-r">3 人</p></div>
-        <div class="case"><div class="case-h">大（7、8 分）</div><p>1、4、6 號</p><p class="case-r">3 人</p></div>
+        <div class="case"><div class="case-h">比 6 大（7、8 分）</div><p>1、4、6 號</p><p class="case-r">3 人</p></div>
       </div>
-      <h4>Step 2　看選到幾個「6 分的人」</h4>
+      <h4>Step 2　中間放 6，頭尾一小一大</h4>
+      <p>中間從 3 個 6 分的人選 1，頭從 4 個小的選 1，尾從 3 個大的選 1：</p>
+      <p class="eq">$\text{中間 }3\ \times\ \text{頭 }4\ \times\ \text{尾 }3\ =\ 36$</p>
+      <h4>Step 3　補上「頭或尾也是 6 分」的情況</h4>
+      <p>像 $(5,6,6)$、$(6,6,8)$，中間一樣是 6，不能漏掉：</p>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>選到幾個 6 分</th><th>另外的人</th><th>選法</th></tr></thead>
+        <thead><tr><th>6 分有幾個</th><th>怎麼挑</th><th>選法</th></tr></thead>
         <tbody>
-          <tr><td>1 個</td><td>一定要「一小一大」，6 才會在中間</td><td>$3\times4\times3=36$</td></tr>
-          <tr><td>2 個</td><td>剩下 1 人隨便選（從非 6 分的 7 人）</td><td>$C^3_2\times7=21$</td></tr>
-          <tr><td>3 個</td><td>沒有別人</td><td>$C^3_3=1$</td></tr>
+          <tr><td>1 個</td><td>當中間，頭小尾大（Step 2）</td><td>$3\times4\times3=36$</td></tr>
+          <tr><td>2 個</td><td>中間一定是 6，剩下 1 人從非 6 分的 7 人隨便挑</td><td>$C^3_2\times7=21$</td></tr>
+          <tr><td>3 個</td><td>三個 6 分的人全選</td><td>$C^3_3=1$</td></tr>
           <tr class="hl"><td colspan="2"><b>合計</b></td><td><b>58</b></td></tr>
         </tbody>
       </table></div>
-      <h4>Step 3　除以全部選法</h4>
-      <p class="eq">$P=\dfrac{58}{C^{10}_3}=\dfrac{58}{120}=\dfrac{29}{60}$</p>
+      <p class="muted small">$C^3_2=3$ 的白話：3 個人挑 2 個，等於決定「留下誰」，有 3 種。</p>
+      <h4>Step 4　除以全部的選法</h4>
+      <p>10 人任選 3 人，不管順序：$C^{10}_3=\dfrac{10\times9\times8}{3\times2\times1}=120$</p>
+      <p class="eq">$P=\dfrac{58}{120}=\dfrac{29}{60}$</p>
       <div class="answer">答案：$\dfrac{29}{60}$</div>
+    </details>
+
+    <details class="step"><summary>⚠️ 為什麼不能「中間挑 6 分，其他 9 人隨便挑 2 個」？</summary>
+      <p>這樣會算出 $3\times C^9_2=108$，比 58 多很多，因為有兩個問題：</p>
+      <ul class="verdict">
+        <li class="bad"><b>① 中間不一定是 6。</b>挑到 6、5、5，排好是 $(5,5,6)$，中位數變成 5。</li>
+        <li class="bad"><b>② 同一組人重複算。</b>選到 3 號（5 分）、2 號和 8 號（都是 6 分）時，「2 號當中間」和「8 號當中間」被算成兩種，其實是同樣 3 個人，只能算 1 種。</li>
+      </ul>
+      <p>所以要<strong>先看 6 分有幾個，再分開算</strong>，每一組人就剛好只算一次。</p>
     </details>
 
     <details class="step"><summary>🔁 另解：用全部減掉「不是 6」的（驗算）</summary>
@@ -1385,7 +1409,7 @@
       <p class="eq">$120-40-22=58$ ✔</p>
     </details>
 
-    <div class="tip"><b>考點與陷阱</b>：① 最常漏掉「選到兩個 6」的情況，例如 $(5,6,6)$ 和 $(6,6,8)$，中間也是 6。② 7 分和 8 分不用分開算，「比 6 大」就是同一堆。</div>
+    <div class="tip"><b>考點與陷阱</b>：① 口訣：<strong>中間先放 6，頭尾一小一大；再補「兩個 6」和「三個 6」</strong>。② 7 分和 8 分不用分開算，「比 6 大」就是同一堆。</div>
   </article>
 
   <!-- ---------------- 公式整理 ---------------- -->
