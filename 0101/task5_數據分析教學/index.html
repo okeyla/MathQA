@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>(function(){try{var t=localStorage.getItem('da-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數據分析，遇上排列組合｜學測數A、數B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Iansui&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head">
+    <a class="back-home" href="../../index.html#guides">← 回 MathQA</a>
+    <h1>數據分析，遇上排列組合</h1>
+    <p>學測數A、數B 教學：先看懂數據，再數有幾組</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="教學分頁">
+    <button class="tab-btn" data-tab="center" data-c="t1" role="tab" aria-controls="center"><span class="n">1</span>中心與位置</button>
+    <button class="tab-btn" data-tab="spread" data-c="t2" role="tab" aria-controls="spread"><span class="n">2</span>標準差</button>
+    <button class="tab-btn" data-tab="shift" data-c="t3" role="tab" aria-controls="shift"><span class="n">3</span>平移伸縮</button>
+    <button class="tab-btn" data-tab="relate" data-c="t4" role="tab" aria-controls="relate"><span class="n">4</span>相關與迴歸</button>
+    <button class="tab-btn" data-tab="count" data-c="t5" role="tab" aria-controls="count"><span class="n">5</span>遇上排列組合</button>
+    <button class="tab-btn" data-tab="cases" data-c="t8" role="tab" aria-controls="cases"><span class="n">6</span>近三年範例</button>
+    <button class="tab-btn" data-tab="exam" data-c="t6" role="tab" aria-controls="exam"><span class="n">7</span>真題自測</button>
+    <button class="tab-btn" data-tab="review" data-c="t7" role="tab" aria-controls="review"><span class="n">8</span>總複習</button>
+  </nav>
+
+  <main>
+    <section id="center" class="panel" data-c="t1" role="tabpanel"></section>
+    <section id="spread" class="panel" data-c="t2" role="tabpanel"></section>
+    <section id="shift" class="panel" data-c="t3" role="tabpanel"></section>
+    <section id="relate" class="panel" data-c="t4" role="tabpanel"></section>
+    <section id="count" class="panel" data-c="t5" role="tabpanel"></section>
+    <section id="cases" class="panel" data-c="t8" role="tabpanel"></section>
+    <section id="exam" class="panel" data-c="t6" role="tabpanel"></section>
+    <section id="review" class="panel" data-c="t7" role="tabpanel"></section>
+  </main>
+
+  <footer class="site-foot">題型分類參考御藍教育〈<a href="https://www.royalblue-education.com/guides/columns/data-analysis-common-problems">數據分析常考題型</a>〉，說明、例題、圖與練習題另行編寫。整理日期：2027-01-01</footer>
+
+  <div class="theme-switch" role="group" aria-label="明亮／暗色">
+    <button data-theme-btn="light">☀ 明亮</button>
+    <button data-theme-btn="dark">🌙 暗色</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

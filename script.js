@@ -105,6 +105,7 @@
     '<div class="tbl-wrap"><table class="day-table"><thead><tr><th>日期</th><th>主題</th><th>題數</th><th>分類</th></tr></thead>'+
     '<tbody>'+rows.join('')+'</tbody></table></div><p class="muted small home-empty" hidden>找不到符合的主題。</p>';
   main.insertBefore(home,hero.nextSibling);
+  home.appendChild(document.getElementById('guides')); // 延伸教學跟著總表一起顯示、隱藏
   home.querySelectorAll('tbody tr').forEach(function(tr){
     var open=function(e){if(e)e.preventDefault();go('#'+tr.dataset.date)};
     tr.addEventListener('click',open);
@@ -137,6 +138,7 @@
     if(!day){ // 總表
       home.hidden=false;hero.hidden=false;days.forEach(function(d){d.hidden=true});
       crumbs.innerHTML='<span class="cr-in"><b>🏠 題目總表</b></span>';
+      if(location.hash==='#guides')document.getElementById('guides').scrollIntoView();
       return;
     }
     home.hidden=true;hero.hidden=true;

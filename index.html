@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="style.css?v=20270101">
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="#all"><i aria-hidden="true">🐤</i>MathQA 學測數學</a>
-  <nav aria-label="主選單"><a href="#all">題目總表</a></nav>
+  <nav aria-label="主選單"><a href="#all">題目</a><a href="#guides">延伸</a></nav>
 </header>
 
 <nav class="crumbs" id="dateTabs" aria-label="目前位置"></nav>
@@ -1508,10 +1508,36 @@
   </article>
 </section>
 
+<!-- 延伸教學：獨立的主題網頁，script.js 會把這一區移到題目總表下面 -->
+<section class="guides" id="guides" aria-label="延伸教學">
+  <h2>📚 延伸教學</h2>
+  <p class="muted">想把一個單元從頭學一遍，看這裡。每份都有觀念、互動圖、學測題和練習。</p>
+  <div class="guide-list">
+    <a class="guide" href="0101/task4_排列組合教學/index.html">
+      <span class="g-ic" aria-hidden="true">🎲</span>
+      <span class="g-main"><b class="g-name">排列組合，從配對開始</b><span class="g-p">先一對一配對，再除掉沒差別的</span>
+        <span class="q-tags"><span class="tag">學測數A</span><span class="tag">7 個單元</span><span class="tag">歷屆真題</span></span></span>
+      <span class="q-go" aria-hidden="true">›</span>
+    </a>
+    <a class="guide" href="0101/task5_數據分析教學/index.html">
+      <span class="g-ic" aria-hidden="true">📊</span>
+      <span class="g-main"><b class="g-name">數據分析，遇上排列組合</b><span class="g-p">先看懂數據，再數有幾組；標準差、相關係數、迴歸直線</span>
+        <span class="q-tags"><span class="tag">學測數A、數B</span><span class="tag">8 個單元</span><span class="tag">近三年範例</span></span></span>
+      <span class="q-go" aria-hidden="true">›</span>
+    </a>
+    <a class="guide" href="0101/task6_不等式與圓的切線教學/index.html">
+      <span class="g-ic" aria-hidden="true">⭕</span>
+      <span class="g-main"><b class="g-name">不等式，從圓的切線看起</b><span class="g-p">圓的切線、柯西不等式，加上近五年學測的不等式解法</span>
+        <span class="q-tags"><span class="tag">學測數A、數B</span><span class="tag">8 個單元</span><span class="tag">歷屆真題</span></span></span>
+      <span class="q-go" aria-hidden="true">›</span>
+    </a>
+  </div>
+</section>
+
 </main>
 
 <p class="foot">先自己想，再看提示，最後對解析 🐤</p>
 
-<script src="script.js?v=20261229"></script>
+<script src="script.js?v=20270101"></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>(function(){try{var t=localStorage.getItem('pc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>排列組合，從配對開始｜學測數A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Iansui&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head">
+    <a class="back-home" href="../../index.html#guides">← 回 MathQA</a>
+    <h1>排列組合，從配對開始</h1>
+    <p>學測數A 教學：先一對一配對，再除掉沒差別的</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="教學分頁">
+    <button class="tab-btn" data-tab="match" data-c="t1" role="tab" aria-controls="match"><span class="n">1</span>一對一配對</button>
+    <button class="tab-btn" data-tab="divide" data-c="t2" role="tab" aria-controls="divide"><span class="n">2</span>除掉沒差別</button>
+    <button class="tab-btn" data-tab="group" data-c="t3" role="tab" aria-controls="group"><span class="n">3</span>分組分堆</button>
+    <button class="tab-btn" data-tab="limit" data-c="t4" role="tab" aria-controls="limit"><span class="n">4</span>限制條件</button>
+    <button class="tab-btn" data-tab="exam" data-c="t5" role="tab" aria-controls="exam"><span class="n">5</span>歷屆真題</button>
+    <button class="tab-btn" data-tab="drill" data-c="t6" role="tab" aria-controls="drill"><span class="n">6</span>練習</button>
+    <button class="tab-btn" data-tab="recap" data-c="t7" role="tab" aria-controls="recap"><span class="n">7</span>總整理</button>
+  </nav>
+
+  <main>
+    <section id="match" class="panel" data-c="t1" role="tabpanel"></section>
+    <section id="divide" class="panel" data-c="t2" role="tabpanel"></section>
+    <section id="group" class="panel" data-c="t3" role="tabpanel"></section>
+    <section id="limit" class="panel" data-c="t4" role="tabpanel"></section>
+    <section id="exam" class="panel" data-c="t5" role="tabpanel"></section>
+    <section id="drill" class="panel" data-c="t6" role="tabpanel"></section>
+    <section id="recap" class="panel" data-c="t7" role="tabpanel"></section>
+  </main>
+
+  <footer class="site-foot">思路取自有熊老師〈<a href="https://tpdjdje0525.medium.com/%E6%8E%92%E5%88%97%E7%B5%84%E5%90%88-%E5%85%A5%E9%96%80-%E5%88%B0-%E9%80%B2%E9%9A%8E-1da13dfbd8fa">排列組合 入門到進階</a>〉，說明、圖與練習題另行編寫。整理日期：2027-01-01</footer>
+
+  <div class="theme-switch" role="group" aria-label="明亮／暗色">
+    <button data-theme-btn="light">☀ 明亮</button>
+    <button data-theme-btn="dark">🌙 暗色</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

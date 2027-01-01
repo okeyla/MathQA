@@ -325,3 +325,19 @@ table.grid01 th,table.grid01 td{padding:3px 9px;white-space:nowrap}
 .ftab td:last-child{text-align:left;min-width:11em}
 .ftab td:first-child{white-space:nowrap}
 .q-tab[aria-selected="true"]{background:var(--chick);color:#523f38;border-color:var(--ink)}
+
+/* ===== 延伸教學 ===== */
+.guides{margin-top:34px;scroll-margin-top:64px}
+.guides h2{font-size:1.4rem;margin:4px 0}
+.guides>p{margin:4px 0 12px}
+.guide-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.guide{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:3px solid var(--ink);border-radius:22px;
+  box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.guide:hover,.guide:focus-visible{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--ink)}
+.guide:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.g-ic{flex:none;width:52px;height:52px;border:2.5px solid var(--ink);border-radius:16px;background:var(--chick);display:grid;place-items:center;font-size:26px}
+.g-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.g-name{font-weight:400;font-size:1.1em}
+.g-p{color:var(--muted);font-size:.9em;line-height:1.5}
+.top nav a,.brand{white-space:nowrap}
+@media (max-width:400px){.brand{font-size:1.15rem}.top nav a{padding:2px 11px}}
